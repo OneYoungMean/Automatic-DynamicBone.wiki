@@ -14,12 +14,15 @@ AutomaticDynamicBone(ADB)是作者由于被dynamic bone坑走了**15美刀**一�
 * 以及,你甚至可以**在Runtime中给AssetBundle包当中的角色**添加该脚本来**及时生成物理!**
 
 # 目录   
-[入门](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/(%E7%BB%99%E7%8C%AB%E7%9C%8B%E7%9A%84)%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B)
-ADBControll介绍   
-ADBCollider介绍
-ADBSetting介绍
-细节补充
-Q&A
+· [入门](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/(%E7%BB%99%E7%8C%AB%E7%9C%8B%E7%9A%84)%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B)  
+· [ADBControll介绍]   
+· [ADBCollider介绍]   
+· [ADBSetting介绍]   
+· [细节补充]   
+· [Q&A]   
+
+
+
 
 ## 一些作者想说的话
 ```C#
