@@ -1,7 +1,7 @@
 # 概述
 ## 概观
 ADBRuntimeController负责收集和生成各种point,constrant以及collider,并提供了各种用于生成的选项.
-![4](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A4.gif)
+![4](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A4.png)
 ## 选项介绍
 ### name
 名字,默认为transform.name.  
