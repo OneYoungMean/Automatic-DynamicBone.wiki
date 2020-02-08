@@ -42,7 +42,7 @@ ADBRuntimeController负责收集和生成各种point,constrant以及collider,并
 识别与生成collider,如果不勾选IsGenerate Collider Automatic,则只是识别子节点上的ADBColliderEditor并输出到一个list中,如果勾选且目标为humaniod,则自动生成可以包括全身的ADBEditorCollider.**该项在Runtime时无效**.  
 Tip1:请**不要**再生成全身的ADBEditorCollider之后勾选IsGenerate Collider Automatic,会导致重复的添加.  
 Tip2:先使用Generate Point再运行Generate Collider可以让自动生成的collider拥有更合适的半径(不会挤压到生成的point)  
-
+Tip3:这个选项的作用是防止自动生成的碰撞体出现问题,由于自动生成的碰撞体并不能很好的交互,所以生成为可编辑的碰撞体,方便开发者进行调整  
 ***
 
 ### Remove All Collider
