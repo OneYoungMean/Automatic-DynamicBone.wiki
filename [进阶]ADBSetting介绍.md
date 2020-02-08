@@ -1,9 +1,87 @@
 # 概述
 ADBSetting为一组由scriptableObject所创建的设置文件,用于可以分为两个部分:ADBSetting与ADBGlobalSetting.   
 
-其中ADBsetting用于设置统一关键词的一组骨骼(比如位于同一个head上的所有hair)的物理特性,约束特性和生成约束的种类,ADBGlobalSetting用于设置不同的关键词所采用的不同ADBSetting
+其中ADBsetting用于设置具有相同关键词的一组骨骼(比如位于同一个head上的所有hair)的物理特性,约束特性和生成约束的种类,ADBGlobalSetting用于设置不同的关键词所采用的不同ADBSetting
 
 你可以在右键-Ceate-ADB中找到创建这两个文件的方式.
 ![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A9.5.png)
-## ADBSetting文件的使用方式
+## ADBSetting文件概述
+ADBSetting是用于设置设置具有相同关键词的一组骨骼(比如位于同一个head上的所有hair)
 ![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A10.png)
+### useGlobal
+是否采用全局设置,换句话说,所有点的某项物理特性采用同一个值,针对于快速的调试/确认合适数值而使用.
+如果选上,则计算时会所有点都会采用红框的数值,不选则会根据深度对蓝框内的数值进行取样.取样顺序按照点所在某一条链位置与链全长的比值进行取值.
+
+***
+
+### frictionCurve/frictionGlobal
+摩擦力曲线/摩擦力值,可以设置当碰撞到collider时所产生的怠速,设置成1将会使碰撞后几乎完全静止.
+
+***
+
+### gravityScaleCurve
+重力曲线,设置成0将会使得物体不受重力影响,1将会使得物体受到gravity值的重力影响.
+注意,把物体变得更重并不能影响其下落速度.但是修改重力可以.
+
+***
+
+### airResistanceCurve/airResistanceGlobal
+空气阻力,会给节点附加一个移动方向相反的阻力,越大的值对于移动越敏感.
+
+***
+
+### massCurve/massGlobal
+怠速,**每次迭代**后速度所保留的值,设置成1将会全部保留,通常这个值**尽量不要低于0.9f**.迭代的次数过多会导致运动变得过于懈怠.
+
+***
+
+### structuralShrinkVerticalScale--->structuralCircumferenceStretchScale Curve/Global
+通过各种词组合起来,表示各种constraint的拉伸力/舒张力的比例,这些值会作为计算这力的权重.这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.此处不再过多描述.
+
+***
+
+### structuralShrinkVertical--->circumferenceStretch
+通过各种词组合起来,表示各种constraint的拉伸力/舒张力的基础值,这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.此处不再过多描述.
+
+***
+
+### isComputeVirtual
+一个比较特殊的选项,适用于这个"如果这个头发刚好只有一个节点控制,并且这个节点还是个fixed point"的情况,换句话说,适用于那些**只能进行rotation运动的**节点,勾选以后会自动在最末尾节点下方0.1m处生成一个virtualpoint,用于模拟运动所产生的rotation.
+
+***
+
+### isComputeXXX
+表示是否生成各种constraint,这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.   
+不同的约束组合具有不同的作用,如果你想要一头可以自由活动的头发,你就不应该打开任何与horizontal有关的约束.相反,如果你要的是一个裙子,那么horizontal就成了必不可少的选项.
+开启太多的约束并不能使效果增加太多,并且会带来**额外的性能消耗**,请适当的组合不同的约束实现效果.
+
+***
+
+### isCollideStructuralVertical/ isCollideStructuralHorizontal/ isCollideShear
+是否计算StructuralVertical/StructuralHorizontal/Shear约束的碰撞.   
+请先**勾选计算相应的杆件再勾选这个选项**,否则将不起作用,如果你只是想阻拦头发运动到身体前侧,你可以将头发设置为 isComputeStructuralHorizontal 并将其拉伸力与舒张力设置为0;
+
+***
+
+### isLoopRootPoints
+是否首尾相连,这个选项只在Horizontal约束中起作用,如果你勾选上,倒数第一个point与第一个point将会有一条杆件联系起来,这样可以避免裙子到处乱飞,但是会减少裙子的活动范围.
+
+***
+
+### isDebugDraw
+是否画出所有的杆件
+
+***
+
+### gravity
+重力值,默认为y=-9.81f;
+
+***
+
+### isComputeQuantityByArea 
+是否根据面积来确定质量,是的话则会计算每个点所分配的面积,作为该点的重量,否的话则会采用该点所相连的structural来作为质量.
+
+## ADB Gloabl Setting 概述
+用于将不同种类的setting与关键词进行联系
+如果你采用了新的关键词,而这里恰好没有建立联系,脚本将会默认生成一套ADBSetting进行分配,这样可能会导致效果并不理想,所以如果需要更好的效果,请将关键词添加到需要分配的setting下方,这样虽然添加了两便,但是管理起来具有一定的便捷性.
+![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A12.png)
