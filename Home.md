@@ -6,10 +6,10 @@
 AutomaticDynamicBone(ADB)是作者由于被dynamic bone坑走了**15美刀**一怒之下开发出来,用于代替dynamicBone的unity插件.  
 
 ## 原理
-大部分原理来自于[这里](https://github.com/SPARK-inc/SPCRJointDynamics),我基于这个脚本给出了一些优化:
-不存在实际创建的point,constraint,collider等物体,减少了对于mono的调用.  
-用计算速度和空气阻力的方式代替了原本的计算oldposition的方式,现在只需要迭代4次就能够获得及其仿真的效果.  
-渐进的迭代collider.  
+大部分原理来自于[这里](https://github.com/SPARK-inc/SPCRJointDynamics),我基于这个脚本给出了一些优化:  
+· 不存在实际创建的point,constraint,collider等物体,减少了对于mono的调用.  
+· 用计算速度和空气阻力的方式代替了原本的计算oldposition的方式,现在只需要迭代4次就能够获得仿真的效果.  
+· 分离了点碰撞与杆件碰撞并作为选项,渐进的迭代collider.  
 
 ## 特性 
 * 由于作者**真的很穷**,买不起很好的CPU,所以针对物理使用了**jobs系统和brust**进行大量优化,使得穷人家的孩子也能看到物理(笑)  
