@@ -6,11 +6,12 @@ ADBSetting为一组由scriptableObject所创建的设置文件,用于可以分�
 你可以在右键-Ceate-ADB中找到创建这两个文件的方式.
 ![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A9.5.png)
 ## ADBSetting文件概述
-ADBSetting是用于设置设置具有相同关键词的一组骨骼(比如位于同一个head上的所有hair)
-![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A10.png)
+ADBSetting是用于设置设置具有相同关键词的一组骨骼(比如位于同一个head上的所有hair)  
+[](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A10.png)
 ### useGlobal
-是否采用全局设置,换句话说,所有点的某项物理特性采用同一个值,针对于快速的调试/确认合适数值而使用.
-如果选上,则计算时会所有点都会采用红框的数值,不选则会根据深度对蓝框内的数值进行取样.取样顺序按照点所在某一条链位置与链全长的比值进行取值.
+是否采用全局设置,换句话说,所有点的某项物理特性采用同一个值,针对于快速的调试/确认合适数值而使用.  
+如果选上,则计算时会所有点都会采用红框的数值,不选则会根据深度对蓝框内的数值进行取样.   
+取样顺序按照点所在某一条链位置与链全长的比值进行取值.
 
 ***
 
