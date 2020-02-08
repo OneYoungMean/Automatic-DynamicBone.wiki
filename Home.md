@@ -5,6 +5,9 @@
 ## 概述   
 AutomaticDynamicBone(ADB)是作者由于被dynamic bone坑走了**15美刀**一怒之下开发出来,用于代替dynamicBone的unity插件.  
 
+## 原理
+
+
 ## 特性 
 * 由于作者**真的很穷**,买不起很好的CPU,所以针对物理使用了**jobs系统和brust**进行大量优化,使得穷人家的孩子也能看到物理(笑)  
 * 在原版SPCR基础上增加了使用关键词导入的功能,各种debug辅助功能以及  
