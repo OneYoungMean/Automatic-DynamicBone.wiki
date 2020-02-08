@@ -25,7 +25,7 @@ AutomaticDynamicBone(ADB)是作者由于被dynamic bone坑走了**15美刀**一�
 · [ADBControll介绍](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/ADBRuntimeController%E4%BB%8B%E7%BB%8D)   
 · [ADBCollider介绍](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/ADBEditorCollider%E4%BB%8B%E7%BB%8D)   
 · [ADBSetting介绍]   
-· [细节补充]   
+· [细节补充](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/细节补充)   
 · [Q&A]   
 
 
