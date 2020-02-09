@@ -1,7 +1,6 @@
 # 概述
 ## 概观
-ADBEditorCollider是一个用于把不存在的Collider与实际的transform挂钩的脚本,用于编辑collider的类型与大小  
-每个transform上只允许一个ADBEditorCollider存在,一共有三种collider:sphere(球),capsule(胶囊体),0BB(立方体)  
+ADBEditorCollider是一个用于把不存在的Collider与实际的transform挂钩的脚本,用于编辑collider的类型,大小与各种属性.  
 ![](https://github.com/OneYoungMean/AutomaticDynamicBone/raw/master/Manual%20GIF/A5.png) 
 
 ## 选项介绍
