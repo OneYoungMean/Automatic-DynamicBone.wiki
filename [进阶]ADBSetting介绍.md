@@ -85,5 +85,5 @@ ADBSetting是用于设置设置具有相同关键词的一组骨骼(比如位于
 
 ## ADB Gloabl Setting 概述
 用于将不同种类的setting与关键词进行联系  
-如果你采用了新的关键词,而这里恰好没有建立联系,脚本将会默认生成一套ADBSetting进行分配,这样可能会导致效果并不理想,所以如果需要更好的效果,请将关键词添加到需要分配的setting下方的keyword中
+如果你采用了新的关键词,而这里恰好没有建立联系,脚本将会默认生成一套ADBSetting进行分配,这样可能会导致效果并不理想,所以如果需要更好的效果,请将关键词添加到需要分配的setting下方的keyword中  
 ![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A12.png)
