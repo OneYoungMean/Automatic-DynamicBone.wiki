@@ -48,6 +48,13 @@ Tip3:这个选项的作用是防止自动生成的碰撞体出现问题,由于�
 ### Remove All Collider
 移除掉所有的ADBEditorCollider,**包括被识别的Collider**,**该选项不可撤销**
 
+
+***
+
+### Global Setting
+用于导入GlobalSetting文件,可不填.
+如果你没有特殊需要(比如由于关键词冲突需要更换GlobalSetting),可以不用在意它.
+
 ***
 
 ### isDebug
