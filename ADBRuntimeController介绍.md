@@ -81,7 +81,8 @@ Null是不计算collider.
 ## 如何在runtime的时候添加该脚本
 ```C#
     createPhysicalControll = animatorObj.AddComponent<ADBRuntimeController>();
-    createPhysicalControll.generateKeyWordWhiteList = new List<string>() { "hair", "bang", "etc" };//OYM：默认为hair,skirt
+    createPhysicalControll.generateKeyWordWhiteList = new List<string>() { "hair", "bang", "etc" };
+    //OYM：默认为hair,skirt,置空则会采用ADBGlobalSetting文件的default key
     createPhysicalControll.generateKeyWordBlackList = new List<string>() { "mesh"};//OYM：默认为ik,可不填
     createPhysicalControll.blackListOfGenerateTransform = new List<Transform>();//OYM：一般这个选项很少用到,可不填
     createPhysicalControll.iteration = 16;//OYM：默认为4,可不填
@@ -90,4 +91,4 @@ Null是不计算collider.
     //OYM：最好在Awake当中运行,在start当中可能会出现抢跑现象
 ```
 ## 已知存在的问题
-disable/Destory该脚本并不能使point复位.
+暂无
