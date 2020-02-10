@@ -71,9 +71,9 @@ ColiiderChoice规则,详情参见[这里](https://github.com/OneYoungMean/Automa
 ***
 
 ## 使用事项
-1. 如果你想为某个ADBRuntimeController添加ADBEditorCollider,你可以在其**任意子物体上**挂载这个脚本并设置好colldier数据,coliider运动方式会与tranform保持一致.如果你想为所有的ADBRuntimeController添加这个collider,请标记为IsGlobal
-2. 不允许一个transfrom上添加多个该脚本(潜在的jobs报错)如果你有两个ADBEditorCollider,请添加一个子物体再把另一个添加上去.
-3. 任何在Runtime过程中对ADBEditorCollider的编辑无效(包括添加新的,移除旧的collider),这会造成大量的GC,如果你的确有这个需求可以给作者打钱(划掉)给作者发issue催一下.
+1. 添加ADBEditorCollider的方式有两种:**位于ADBRuntimeController的子物体上,或者标记为IsGlobal**.前者只能被该ADBRuntimeController识别,后者可以被所有的ADBRuntimeController识别
+2. 任何在Runtime过程中对ADBEditorCollider的编辑无效(包括添加新的,移除旧的collider),这会造成大量的GC,如果你想要这个需求,你应该
+运行ADBRuntimeController.GenerateNewOne方法,这个问题会在后续过程中修复.
 
 
 
