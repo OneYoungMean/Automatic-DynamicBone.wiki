@@ -102,18 +102,21 @@ ADBSetting大致可以分为三部分:
 ### VirtualPointRate
 Point在曲线当中取值用的比例值,通常取1.  
 
+***
+
 ### gravity
 重力值,默认为y=-9.81f;
 
 ***
 
 ### isComputeQuantityByArea 
-是否根据面积来确定质量,是的话则会计算每个点所分配的面积,作为该点的重量,否的话则会采用该点所相连的structural来作为质量.
+是否根据面积来确定质量,是的话则会计算每个点所分配的面积,作为该点的重量,否的话则会采用该点所相连的constraint来作为质量.
 注意,这个选项与isLoopPoint会有一点关系,可能会导致一部分点质量比其他轻一点.
 
 ***
 
 ### ColliderChoice
+这个选项的最大作用是**允许你自定义collider对撞规则**
 如果你想在身体与背部添加一个大号的胶囊体Collider防止背部头发穿模,但是又怕这个Collider影响到裙子,那么这个选项再适合不过了.  
 这个选项规范了设置的点会与哪些属性的Collider进行碰撞,举个例子,如果你在关于hair的ADBSetting上没有选上Foot,那么当判断Hair与标记为Foot的Collier是否碰撞时会跳过计算.  
 一些适当的屏蔽可以提高性能,比如一些超短裙几乎不会碰到小腿,头发不会碰到脚之类的.这些取决于你对于物理的要求.  
@@ -123,7 +126,7 @@ Point在曲线当中取值用的比例值,通常取1.
 ![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A23.png)
 
 ### settings
-用于将不同种类的setting与关键词进行联系  
+用于将**不同种类的setting与关键词进行联系**  
 如果你采用了新的关键词,而这里恰好没有建立联系,脚本将会默认生成一套ADBSetting进行分配,这样可能会导致效果并不理想,所以如果需要更好的效果,请将关键词添加到需要分配的setting下方的keyword中  
 
 ***
