@@ -40,16 +40,38 @@ ADBRuntimeController负责收集和生成各种point,constrant以及collider,并
 
 ### Generate Collider
 识别与生成collider,如果不勾选IsGenerate Collider Automatic,则只是识别子节点上的ADBColliderEditor并输出到一个list中,如果勾选且目标为humaniod,则自动生成可以包括全身的ADBEditorCollider.**该项在Runtime时无效**.  
-Tip1:请**不要**再生成全身的ADBEditorCollider之后勾选IsGenerate Collider Automatic,会导致重复的添加.  
-Tip2:先使用Generate Point再运行Generate Collider可以让自动生成的collider拥有更合适的半径(不会挤压到生成的point)  
-Tip3:这个选项的作用是防止自动生成的碰撞体出现问题,由于自动生成的碰撞体并不能很好的交互,所以生成为可编辑的碰撞体,方便开发者进行调整  
+* Tip1:先使用Generate Point再运行Generate Collider可以让自动生成的collider拥有更合适的半径(不会挤压到生成的point)  
+* Tip2:如果你恰好苦恼与某处自动生成的碰撞体不太满意,那么这个选项在适合不过了. 
+
 ***
 
 ### Remove All Collider
 移除掉所有的ADBEditorCollider,**包括被识别的Collider**,**该选项不可撤销**
 
-
 ***
+
+### IsGenerate Collider Automatic
+如上面所提到的,勾选它可以通过Generate Collider**生成可编辑的ADBEditorCollider**,或者**运行游戏来自动生成不可编辑的内部物理Collider**.  
+
+值得一提的是,由于是根据骨骼之间比例进行计算的,生成的collier大部分情况下会出现偏大或者偏小的情况,这个时候可以**配合Generate Collider来进行修改**,如果你的工作需求非常挑剔,那么这个选项再适合不过你了.
+
+* Tip1:请**不要**通过Generate Collider生成全身的ADBEditorCollider之后,把自动关掉的IsGenerate Collider Automatic重新勾选,会导致重复的添加.  
+
+### IsGenerate By FixedPoint
+这是一个很特殊的选项,在介绍它之前,容我插入部分代码.  
+```C# 
+            headColliderRadiu = CheckNearstPointToSegment(0.5f * torsoWidth, headCenterPoint, Vector3.zero, ColliderChoice.Head, allPointTrans);
+            runtimeColliders.Add(new SphereCollider(headColliderRadiu, new Vector3(0, 0.5f * torsoWidth, 0),ColliderChoice.Head, head));
+```
+显然,在创建一个collider的时候,**脚本会自动判断碰撞体与一系列点是否在参考距离内**,如果出现包含的情况则会选择最小距离作为半径,由于collider包含point会导致大量的计算消耗,这显然不是大家想看到的,所以这个选项应声而生.  
+
+它的工作方式有两种,**勾选按照**[FixedPoint](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#fixedpoint)**进行判断**,**或者不勾选按照所有的point进行判断**.  
+
+fixedPoint的判断结果通常比allPoint的结果**半径更大**,但是会出现一些意外的挤压;allPoint则**避开了所有的点**,但是可能会暴露一部分皮肤在外.这需要你自己去权衡.  
+
+另外,collider与点的判断方式符合[ColliderChoice](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D#colliderchoice)判断方式,也就是说,如果你的关键词设置中屏蔽了这部分collider,那么在生成这个Collider的过程当中也会屏蔽这部分关键词的Point.
+  
+*** 
 
 ### Global Setting
 用于导入GlobalSetting文件,可不填.
@@ -79,10 +101,11 @@ Tip3:这个选项的作用是防止自动生成的碰撞体出现问题,由于�
 
 ### Collision Quantity
 用于计算碰撞的方式,其中:  
-Accuate是计算整个constraint,精确但是计算量大.
-Fast是计算Constraint的两端,快但是不精确(容易穿模)
-Null是不计算collider.
+Accuate是计算整个constraint,精确但是计算量大.  
 
+Fast是计算Constraint的两端,快但是不精确(容易穿模)  
+
+Null是不计算collider.适合大众NPC使用.
 ***
 
 ## 如何在runtime的时候添加该脚本
@@ -98,4 +121,9 @@ Null是不计算collider.
     //OYM：最好在Awake当中运行,在start当中可能会出现抢跑现象
 ```
 ## 已知存在的问题
-暂无
+如果你认为通过单个父物体可以给多个角色添加物理效果的话,请尽量不要这么做!  
+对于ADBColliderController来说,这代表着"所有角色的colldier会与所有角色的constraint/point发生碰撞哦",计算量会以n^2的方式上升.  
+如果你希望两个角色相互之间有交互,你可以按照:  
+如上的解决方式(x)  
+给作者打钱(x)  
+点一下star按钮暗示作者赶紧把八叉树写好(√)  
