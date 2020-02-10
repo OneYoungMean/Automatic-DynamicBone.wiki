@@ -116,8 +116,9 @@ Null是不计算collider.适合大众NPC使用.
     createPhysicalControll.generateKeyWordBlackList = new List<string>() { "mesh"};//OYM：默认为ik,可不填
     createPhysicalControll.blackListOfGenerateTransform = new List<Transform>();//OYM：一般这个选项很少用到,可不填
     createPhysicalControll.iteration = 16;//OYM：默认为4,可不填
-    createPhysicalControll.windScale = 0;//OYM：默认为0.5,可不填
+    createPhysicalControll.windScale = 0.2f;//OYM：默认为0.5,可不填
     createPhysicalControll.isGenerateColliderAutomaitc = true;//OYM：默认为true,可不填
+    createPhysicalControll.isGenerateByFixedPoint = false;//OYM：默认为true,可不填
     //OYM：最好在Awake当中运行,在start当中可能会出现抢跑现象
 ```
 ## 已知存在的问题
