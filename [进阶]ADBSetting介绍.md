@@ -1,17 +1,22 @@
 # 概述
 ADBSetting为一组由scriptableObject所创建的设置文件,用于可以分为两个部分:ADBSetting与ADBGlobalSetting.   
 
-其中ADBsetting用于设置具有相同关键词的一组骨骼(比如位于同一个head上的所有hair)的物理特性,约束特性和生成约束的种类,ADBGlobalSetting用于设置不同的关键词所采用的不同ADBSetting
-
-你可以在右键-Ceate-ADB中找到创建这两个文件的方式.同时你也可以在文件夹的/Resource/Setting目录下找到这两个文件.
+其中ADBsetting用于设置具有相同关键词的一组骨骼(比如位于同一个head上的所有hair)的物理特性,约束特性和生成约束的种类,ADBGlobalSetting用于设置不同的关键词所采用的不同ADBSetting  
+![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A24.png)
+你可以在右键-Ceate-ADB中找到创建这两个文件的方式.同时你也可以在文件夹的/Resource/Setting目录下找到这两个文件.  
 
 ![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A9.5.png)
 ## ADBSetting文件概述
 ADBSetting是用于设置设置具有相同关键词的一组骨骼(比如位于同一个head上的所有hair)  
-[](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A10.png)
+ADBSetting大致可以分为三部分: 
+
+## 1.Point Setting部分
+![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A20.png)
 ### useGlobal
-是否采用全局设置,换句话说,所有点的某项物理特性采用同一个值,针对于快速的调试/确认合适数值而使用.  
-如果选上,则计算时会所有点都会采用红框的数值,不选则会根据深度对蓝框内的数值进行取样.   
+是否采用全局设置,换句话说,所有点的某项物理特性采用同一个值,针对于快速的调试/确认合适数值而使用.   
+
+如果选上,则计算时会所有点都会采用单一的数值,不选则会根据深度对框内的曲线进行取样.   
+
 取样顺序按照点所在某一条链位置与链全长的比值进行取值.
 
 ***
@@ -20,10 +25,14 @@ ADBSetting是用于设置设置具有相同关键词的一组骨骼(比如位于
 摩擦力曲线/摩擦力值,可以设置当碰撞到collider时所产生的怠速,设置成1将会使碰撞后几乎完全静止.
 
 ***
+### WindScaleCruve/WIndScaleGlobal
+风力曲线,可以设置各个部分对于风力的敏感程度.  
 
-### gravityScaleCurve
-重力曲线,设置成0将会使得物体不受重力影响,1将会使得物体受到gravity值的重力影响.
-注意,把物体变得更重并不能影响其下落速度.但是修改重力可以.
+***
+
+### gravityScaleCurve/gravityGllobal
+重力曲线,设置成0将会使得物体不受重力影响,1将会使得物体受到gravity值的重力影响.  
+注意,把物体变得更重并不能影响其下落速度.但是修改重力可以.  
 
 ***
 
@@ -37,25 +46,32 @@ ADBSetting是用于设置设置具有相同关键词的一组骨骼(比如位于
 
 ***
 
+### LazyScaleCruve/LazyScaleGlobal
+惰性指某个点受到其上一个点的影响,惰性=0的时候回完全受到Fixed Point控制,为1的时候则完全为上一个点控制.
+值得一提的是,由于Constraint会导致上下两个点关联,所以这个数值**超过0.5f的话会导致震荡反馈**.
+
+***
+
+### FreezeScaleCruve/FreezeScaleGlobal
+冻结,这个选项会额外增加一个骨骼恢复到原位置的力,但是我**不推荐你使用这个选项**,超过0.5f会导致不可预见的抖动.
+
+***
+
 ### structuralShrinkVerticalScale--->structuralCircumferenceStretchScale Curve/Global
-通过各种词组合起来,表示各种constraint的拉伸力/舒张力的比例,这些值会作为计算这力的权重.这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.此处不再过多描述.
+**通过各种词组合起来,表示各种constraint的拉伸力/舒张力的比例**,这些值会作为计算这力的权重.这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.此处不再过多描述.
 
 ***
-
+## Constraint Setting项目
+![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A21.png)
 ### structuralShrinkVertical--->circumferenceStretch
-通过各种词组合起来,表示各种constraint的拉伸力/舒张力的基础值,这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.此处不再过多描述.
-
-***
-
-### isComputeVirtual
-一个比较特殊的选项,适用于这个"如果这个头发刚好只有一个节点控制,并且这个节点还是个fixed point"的情况,换句话说,适用于那些**只能进行rotation运动的**节点,勾选以后会自动在最末尾节点下方0.1m处生成一个virtualpoint,用于模拟运动所产生的rotation.
+通过各种词组合起来,表示各种constraint的拉伸力/舒张力的基础值**,这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.此处不再过多描述.
 
 ***
 
 ### isComputeXXX
 表示是否生成各种constraint,这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.   
 不同的约束组合具有不同的作用,如果你想要一头可以自由活动的头发,你就不应该打开任何与horizontal有关的约束.相反,如果你要的是一个裙子,那么horizontal就成了必不可少的选项.
-开启太多的约束并不能使效果增加太多,并且会带来**额外的性能消耗**,请适当的组合不同的约束实现效果.
+**开启太多的约束并不能使效果增加太多**,并且会带来**额外的性能消耗**,请适当的组合不同的约束实现效果.
 
 ***
 
@@ -74,6 +90,17 @@ ADBSetting是用于设置设置具有相同关键词的一组骨骼(比如位于
 是否画出所有的杆件
 
 ***
+## Other Setting选项
+![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A22.png)
+### isComputeVirtual
+一个比较特殊的选项,适用于这个"如果这个头发刚好只有一个节点控制,并且这个节点还是个fixed point"的情况.  
+换句话说,适用于那些**只能进行rotation运动的**节点,勾选以后会自动在最末尾节点下方0.1m处生成一个virtualpoint,用于模拟运动所产生的rotation.  
+如果你发现有一些添加了关键词的点仍然不会运动,你可以尝试这个选项.  
+
+***
+
+### VirtualPointRate
+Point在曲线当中取值用的比例值,通常取1.  
 
 ### gravity
 重力值,默认为y=-9.81f;
@@ -82,13 +109,24 @@ ADBSetting是用于设置设置具有相同关键词的一组骨骼(比如位于
 
 ### isComputeQuantityByArea 
 是否根据面积来确定质量,是的话则会计算每个点所分配的面积,作为该点的重量,否的话则会采用该点所相连的structural来作为质量.
+注意,这个选项与isLoopPoint会有一点关系,可能会导致一部分点质量比其他轻一点.
 
 ***
 
 ### ColliderChoice
-
+如果你想在身体与背部添加一个大号的胶囊体Collider防止背部头发穿模,但是又怕这个Collider影响到裙子,那么这个选项再适合不过了.  
+这个选项规范了设置的点会与哪些属性的Collider进行碰撞,举个例子,如果你在关于hair的ADBSetting上没有选上Foot,那么当判断Hair与标记为Foot的Collier是否碰撞时会跳过计算.  
+一些适当的屏蔽可以提高性能,比如一些超短裙几乎不会碰到小腿,头发不会碰到脚之类的.这些取决于你对于物理的要求.  
+自动生成的ADBEditorCollider会给出生成部位的ColliderChoice,手动添加的ADBEditorCollider的ColldierChoice则会默认为Other.  
 
 ## ADB Gloabl Setting 概述
+![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A23.png)
+
+### settings
 用于将不同种类的setting与关键词进行联系  
 如果你采用了新的关键词,而这里恰好没有建立联系,脚本将会默认生成一套ADBSetting进行分配,这样可能会导致效果并不理想,所以如果需要更好的效果,请将关键词添加到需要分配的setting下方的keyword中  
-![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A12.png)
+
+***
+
+### DefaultKeyWord
+同时,该设置还附带一个DefaultKeyWord,在runtime过程中给将Generate Key Word List置空(设为null)将会调用该列表,主要用于在Runtime过程中大量加载模型时省去反复的设置.  
