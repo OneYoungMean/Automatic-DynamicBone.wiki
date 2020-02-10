@@ -15,7 +15,13 @@ Collider的种类,一共支持三种collider:sphere(球),capsule(胶囊体),0BB(
 ***
 
 ### ColliderFunc
-暂时没有作用,以后再写 XD
+分为三种:  
+Inside:point/constraint将会在collider内部  
+Outside:point/constraint将会在collider外部  
+Freeze:point/constraint将会在collider表面(谁开发的智障功能啊)  
+
+### ColliderChoice
+ColiiderChoice规则,详情参见[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D#colliderchoice)
 
 ***
 
