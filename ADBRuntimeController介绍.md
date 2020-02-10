@@ -14,7 +14,7 @@ ADBRuntimeController负责收集和生成各种point,constrant以及collider,并
 ***
 
 ### NameKeyword
-识别作用的keyword,**作为用于识别transform的判断条件**,包含该关键词的节点将会被识别,不区分大小写.
+识别作用的[关键词](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#%E5%85%B3%E9%94%AE%E8%AF%8D),**作为用于识别transform的判断条件**,包含该关键词的节点将会被识别,不区分大小写.
 
 ***
   
