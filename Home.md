@@ -37,4 +37,5 @@ AutomaticDynamicBone(ADB)是作者由于被dynamic bone坑走了**15美刀**一�
 [省略掉的吐槽自己真的很穷的话]
 [省略掉的小声BB的话]
 ```
+### 集满50个star立即更动态变更collider!集满100个star立即更新多人交互与静态物体八叉树!
 ### 如果你喜欢本项目记得给本项目star!
