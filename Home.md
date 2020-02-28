@@ -42,3 +42,4 @@ AutomaticDynamicBone(ADB)是作者由于被dynamic bone坑走了**15美刀**一�
 ### 集满100个star立即更手指部分collider,动态更新collider,多人交互与静态物体八叉树!
 ### 如果你喜欢本项目记得给本项目star!
 由于作者要准备复试科目C语言所以等100个star一起更吧XD
+(想要偷懒而偷偷改wiki的作者是人间之屑(确信))
