@@ -21,8 +21,8 @@ A:参考[ColiderChoice规则](https://github.com/OneYoungMean/AutomaticDynamicBo
 
 ***
 
-## Q:MIKU呢,封面的MIku呢?
-A:已经正在找原作者问许可权了(躺)  
+## Q:文件包里的miku可以用吗?
+A:模型一作是DigitrevX大佬,我是二作,经过大佬同意,可以在非商业的模式下使用该模型,商业需求请上D站联系DigitrevX大佬,我这里只需要认可MIT协议.  
 
 ## Q为什么我的裙子/头发会消失?
 A:存在两个及其接近的点导致出现及其小的weight,尝试关闭ADBSetting中的[IsComputeQuanlityByArea选项](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D#iscomputequantitybyarea)  
