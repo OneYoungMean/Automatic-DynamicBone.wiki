@@ -23,7 +23,7 @@ A:参考[ColiderChoice规则](https://github.com/OneYoungMean/AutomaticDynamicBo
 
 
 ## Q为什么我的裙子/头发会消失?
-A:存在两个及其接近的点导致出现及其小的weight,尝试关闭ADBSetting中的IsComputeByArea选项.如果仍然存在请发issue.  
+A:存在两个及其接近的点导致出现及其小的weight,尝试关闭ADBSetting中的[]IsComputeQuanlityByArea选项](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D#iscomputequantitybyarea).如果仍然存在请发issue.  
 
 ***
 
