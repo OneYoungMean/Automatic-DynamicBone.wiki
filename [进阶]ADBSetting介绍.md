@@ -59,7 +59,7 @@ ADBSetting大致可以分为三部分:
 ***
 
 ### structuralShrinkVerticalScale--->structuralCircumferenceStretchScale Curve/Global
-这里容我偷个懒,因为对应的设置都是两个(某种杆件)/(舒张还是拉伸)这样的组合词,所以更好的办法是查询这些词的一次,在这里我准备了一个详细的介绍.   
+这里容我偷个懒,因为**对应的设置都是两个(某种杆件)/(舒张还是拉伸)这样的组合词**,所以更好的办法是查询这些词的一次,在这里我准备了一个详细的介绍.   
 这些值会作为计算这力的权重.这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.此处不再过多描述.
 
 ***
