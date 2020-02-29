@@ -22,11 +22,13 @@ A:参考[ColiderChoice规则](https://github.com/OneYoungMean/AutomaticDynamicBo
 ***
 
 ## Q:性能方面具体怎么样?
-A: 说出来你们可能不大相信,在jobs+brust这件事上我成功做到了**30倍的优化**   
+A: 说出来你们可能不大相信,在jobs+brust这件事上我成功做到了**15倍的优化**   
 测试用例可以在项目的场景中找到,这里采用hair模型迭代64次.相当等于16个同样的hair迭代4次.     
 通过修改代码,我们可以在主线程强制完成所有计算,这是运行截图(约75帧/s,计算用时15ms)   
 ![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/30.2.png)  
 
 
-这是在jobs完成所有计算的效率(约**2000帧/s**,计算耗时0.5ms,几乎忽略不计)  
+这是在jobs完成所有计算的效率(约**1000帧/s**,计算耗时1ms,几乎忽略不计)  
 ![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/30.1.png)  
+
+并且理论上**CPU核心越多,带来的优化也就越高.**
