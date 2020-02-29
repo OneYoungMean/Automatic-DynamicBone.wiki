@@ -19,7 +19,7 @@ AutomaticDynamicBone(ADB)是作者由于被dynamic bone坑走了**15美刀**一�
 * 在原版SPCR基础上增加了一键生成人物**一整套Collider**以及可编辑的Collider,以及**可定制的Collider对撞规则**
 * 大量的优化工作,尽可能减少GC以及针对物理效果的优化,避免穿模的出现  
 * 动态的(可实时调节的)性能  
-* 以及,你甚至可以**在Runtime中给AssetBundle包当中的角色**添加该脚本来**及时生成物理!**
+* 以及,你甚至可以**在Runtime中给AssetBundle包当中的角色**[添加该脚本](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/ADBRuntimeController%E4%BB%8B%E7%BB%8D#%E5%A6%82%E4%BD%95%E5%9C%A8runtime%E7%9A%84%E6%97%B6%E5%80%99%E6%B7%BB%E5%8A%A0%E8%AF%A5%E8%84%9A%E6%9C%AC)**及时生成物理!**
 
 # 目录   
 · [入门](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/(%E7%BB%99%E7%8C%AB%E7%9C%8B%E7%9A%84)%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B)  
