@@ -86,7 +86,7 @@ fixedPoint的判断结果通常比allPoint的结果**半径更大**,但是会出
 
 ### Iteration number
 **迭代次数**,核心功能.更高的迭代次数可以减少额外的拉升,增加仿真的精确程度,提高碰撞的精确性,但是会增计算量.一个有用的小技巧是你角色移动的最大速度(m/s)等于这个数值.低于16次迭代所带来的性能消耗忽略不计.   
-
+![2](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A34.gif) 
 ***
 
 ### delay time
