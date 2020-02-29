@@ -21,6 +21,12 @@ A:参考[ColiderChoice规则](https://github.com/OneYoungMean/AutomaticDynamicBo
 
 ***
 
+
+## Q为什么我的裙子/头发会消失?
+A:存在两个及其接近的点导致出现及其小的weight,尝试关闭ADBSetting中的IsComputeByArea选项.如果仍然存在请发issue.  
+
+***
+
 ## Q:性能方面具体怎么样?
 A: 说出来你们可能不大相信,在jobs+brust这件事上我成功做到了**15倍的优化**   
 测试用例可以在项目的场景中找到,这里采用hair模型迭代64次.相当等于16个同样的hair迭代4次.     
