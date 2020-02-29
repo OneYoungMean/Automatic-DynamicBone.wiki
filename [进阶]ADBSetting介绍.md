@@ -37,7 +37,7 @@ ADBSetting大致可以分为三部分:
 ***
 
 ### airResistanceCurve/airResistanceGlobal
-空气阻力,会给节点附加一个移动方向相反的阻力,越大的值对于移动越敏感.
+受到这个点的fixpoint的影响,1会完全跟随移动,0则完全置之不理.
 
 ***
 
@@ -47,7 +47,8 @@ ADBSetting大致可以分为三部分:
 ***
 
 ### LazyScaleCruve/LazyScaleGlobal
-惰性指某个点受到其上一个点的影响,这的确有点抽象,但是不难理解它的工作方式,惰性=0的时候回完全受到Fixed Point控制,为1的时候则完全为上一个点控制.  
+对于上一个点的速度保留的数值,1会完全给速度加上上一个点的数值,0则什么都不做,对于一些特殊的场合(比如需要头发显得更惰性一点,但是又不能提供太大的AirResistance的情况)会十分有用. 
+
 值得一提的是,由于Constraint会导致上下两个点关联,所以在末端当个数值**超过0.5f的话会导致震荡反馈**.
 
 ***
@@ -58,7 +59,8 @@ ADBSetting大致可以分为三部分:
 ***
 
 ### structuralShrinkVerticalScale--->structuralCircumferenceStretchScale Curve/Global
-**通过各种词组合起来,表示各种constraint的拉伸力/舒张力的比例**,这些值会作为计算这力的权重.这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.此处不再过多描述.
+这里容我偷个懒,因为对应的设置都是两个(某种杆件)/(舒张还是拉伸)这样的组合词,所以更好的办法是查询这些词的一次,在这里我准备了一个详细的介绍.   
+这些值会作为计算这力的权重.这些词可以在[这里](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#constraint)找到相关简介.此处不再过多描述.
 
 ***
 ## Constraint Setting项目
