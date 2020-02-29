@@ -30,13 +30,12 @@ AutomaticDynamicBone(ADB)是作者由于被dynamic bone坑走了**15美刀**一�
 · [Q&A](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/Q&A)   
 
 
-
-
 ## 一些作者想说的话
 ```C#
 [省略掉的吐槽很辛苦的话]
 [省略掉的吐槽自己真的很穷的话]
 [省略掉的小声BB的话]
+今年四月份要去上海考研复试,复试完了之后想找一下Unity公司实习,有没有愿意收留我的,弱小,无助,可怜,还没钱QAQ
 ```
 
 ### 集满100个star立即更手指部分collider,动态更新collider,多人交互与静态物体八叉树!
