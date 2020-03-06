@@ -5,7 +5,7 @@
 
 ## 概述   
 AutomaticDynamicBone(ADB)是作者由于被dynamic bone坑走了**15美刀**一怒之下开发出来,用于代替dynamicBone的unity插件.  
-![2](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A31.gif)  
+![2](https://github.com/OneYoungMean/Automatic-DynamicBone/blob/master/Manual%20GIF/A31.gif)  
 `隔壁出的magic cloth真的不是盗版我代码的吗(小声bb)`
 ## 原理
 大部分原理来自于[这里](https://github.com/SPARK-inc/SPCRJointDynamics),我基于这个脚本给出了一些优化:  
