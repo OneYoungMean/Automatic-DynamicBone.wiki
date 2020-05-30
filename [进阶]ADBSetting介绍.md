@@ -12,8 +12,8 @@ ADBSetting大致可以分为三部分:
 
 ## 1.Point Setting部分
 ![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A20.png)
-### useGlobal
-是否采用全局设置,换句话说,所有点的某项物理特性采用同一个值,针对于快速的调试/确认合适数值而使用.   
+### figure mode
+是否采用单个数字设置,换句话说,所有点的某项物理特性采用同一个值,针对于快速的调试/确认合适数值而使用.   
 
 如果选上,则计算时会所有点都会采用单一的数值,不选则会根据深度对框内的曲线进行取样.   
 
@@ -36,8 +36,17 @@ ADBSetting大致可以分为三部分:
 
 ***
 
-### airResistanceCurve/airResistanceGlobal
-受到这个点的fixpoint的影响,1会完全跟随移动,0则完全置之不理.
+### Move By Fixed Point Curve/Move By Fixed Point Global
+定义为该point的速度受到其fixedpoint的速度的影响的比值,如果是1则会被完全控制,0则不受到fixedpoint的影响.  
+该选项的作用在于,你可以用固定点移动的速度作为参考,快速计算所有点应该受到的力.  
+注意,该选项相当灵敏.  
+
+***
+
+### distanceCompensationCruve/distanceCompensationGlobal
+配合上面的选项使用.  
+该point的现处位置受到其fixedpoint的位移的影响的比值,如果是1则与fixedpoint保持同步移动,0则不受到fixedpoint的影响.  
+该选项的作用在于,你可以用固定点移动的距离作为参考,快速设置该点是应该停留在远点还是一同发生移动.  
 
 ***
 
@@ -46,15 +55,10 @@ ADBSetting大致可以分为三部分:
 
 ***
 
-### LazyScaleCruve/LazyScaleGlobal
-对于上一个点的速度保留的数值,1会完全给速度加上上一个点的数值,0则什么都不做,对于一些特殊的场合(比如需要头发显得更惰性一点,但是又不能提供太大的AirResistance的情况)会十分有用. 
 
-值得一提的是,由于Constraint会导致上下两个点关联,所以在末端当个数值**超过0.5f的话会导致震荡反馈**.
-
-***
 
 ### FreezeScaleCruve/FreezeScaleGlobal
-冻结,这个选项会额外增加一个骨骼恢复到原位置的力,但是我**不推荐你使用这个选项**,超过0.5f会导致不可预见的抖动.
+冻结,这个选项会额外增加一个骨骼恢复到原位置的力,在某些情况可以保证头发的固定形状,但过高会导致不可预料的震动.  
 
 ***
 
@@ -105,6 +109,8 @@ ADBSetting大致可以分为三部分:
 Point在曲线当中取值用的比例值,通常取1.  
 
 ***
+### isAutoComputeWeight/weightcruve
+是否自动计算质量,如果是否,则会给你一个用于设置质量的曲线. 
 
 ### gravity
 重力值,默认为y=-9.81f;
