@@ -13,7 +13,7 @@ A:建议依次检查以下几个方面:
 **Lazy或Freeze是否超过0.5**,这两个值超过0.5会出现震颤的现象.  
 **骨骼命名是否符合规范**:如果存在间断的命名(比如一长串hair里面夹杂了一个叫做gameobject的父级),则会导致不可预见的错误.  
 **尝试提高一点重力,降低一点风力/空气阻力影响**:过于高的风力与空气阻力数值会导致一些奇怪的问题.  
-
+**动作本身的问题**:如果只有该动作出现震颤的情况,请尝试取消unity对于动画的压缩.  
 ***
 
 ## Q为什么我的Collider无效?  
@@ -21,11 +21,13 @@ A:参考[ColiderChoice规则](https://github.com/OneYoungMean/AutomaticDynamicBo
 
 ***
 
+## Q:为什么我在刷新之后裙子/头发出现变形?
+A:由于unity执行顺序有些奇怪,有时候它会导致在没有恢复形状之前就记录所有点的坐标,这导致在刷新之后出现不可预见的形变,你可以:1.避免做过于激烈的动作/2.restart 来解决该问题.  
+
 ## Q:文件包里的miku可以用吗?
 A:模型一作是DigitrevX大佬,我是二作,经过大佬同意,可以在非商业的模式下使用该模型,商业需求请上D站联系DigitrevX大佬,我这里只需要认可MIT协议.  
 
 ## Q为什么我的裙子/头发会消失?
-A:存在两个及其接近的点导致出现及其小的weight,尝试关闭ADBSetting中的[IsComputeQuanlityByArea选项](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D#iscomputequantitybyarea)  
 如果仍然存在请发issue.   
 
 ***
