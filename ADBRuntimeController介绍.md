@@ -31,10 +31,6 @@ ADBRuntimeController负责收集和生成各种point,constrant以及collider,并
 ### Generate Point
 根据条件生成的point与constraint,如果生成正确,你可以看到不同颜色的线条所代表的Constraint.**该项在runtime时无效**.
 
-***
-
-### Reset All Point
-用于复位所有的点,使用后将会让运动中的点回到最初始的位置上,请在runtime中使用.
 
 ***
 
@@ -70,7 +66,17 @@ ADBRuntimeController负责收集和生成各种point,constrant以及collider,并
 fixedPoint的判断结果通常比allPoint的结果**半径更大**,但是会出现一些意外的挤压;allPoint则**避开了所有的点**,但是可能会暴露一部分皮肤在外.这需要你自己去权衡.  
 
 另外,collider与点的判断方式符合[ColliderChoice](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D#colliderchoice)判断方式,也就是说,如果你的关键词设置中屏蔽了这部分collider,那么在生成这个Collider的过程当中也会屏蔽这部分关键词的Point.
-  
+
+***
+
+### refresh Point
+用于复位所有的点,使用后将会让运动中的点回到最初始的位置上,请在runtime中使用.
+
+***
+
+### force refresh point
+在运行的时候复位所有的point的同时,重新从setting文件中导入数据,并按照最初始的过程重新生成一遍point.这可以使你在运行的时候调试Setting文件,组合出自己想要的效果.
+
 *** 
 
 ### Global Setting
