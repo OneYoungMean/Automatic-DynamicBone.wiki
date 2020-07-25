@@ -37,7 +37,7 @@ A:建议依次检查以下几个方面:
 ## Q为什么我的Collider无效?  
 A:Collider是否与骨骼发生碰撞一共有三个参数在控制 :
 1.ADBEditorCollider上的isOpen属性  
-2.[ColiderChoice规则](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D#colliderchoice)
+2.[ColiderChoice规则](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D#colliderchoice)  
 3.ADBRuntimeController上的CollisionQuanlity选项被设置成Null  
 
 ***
