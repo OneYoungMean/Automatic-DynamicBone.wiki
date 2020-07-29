@@ -132,5 +132,4 @@ Null是不计算collider.适合大众NPC使用.
 对于ADBColliderController来说,这代表着"所有角色的colldier会与所有角色的constraint/point发生碰撞哦",**计算量会以n^2的方式上升**.  
 如果你希望两个角色相互之间有交互,你可以按照:  
 如上的解决方式(x)  
-给作者打钱(x)  
-**点一下star按钮暗示作者赶紧把八叉树写好**(√)  
+   
