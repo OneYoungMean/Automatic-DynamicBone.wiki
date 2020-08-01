@@ -38,7 +38,7 @@ globalSetting文件负责将你的关键词与对应的 _效果设置文件(ADBS
 * 另外,默认是采用_固定节点_作为参考点,你也可以勾选_参考全部的节点_来生成碰撞体. 
 * 即便如此,你仍然要稍微调整一下它大小,确保不会有穿模的问题发生.
 
-![3](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A32.gif)  
+![3](https://s1.ax1x.com/2020/08/01/a8GzcD.gif)  
 
 
 
