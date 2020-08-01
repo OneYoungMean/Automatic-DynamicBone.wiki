@@ -47,7 +47,7 @@ globalSetting文件负责将你的关键词与对应的 _效果设置文件(ADBS
 2.调整其对应setting文件的参数,你可以在上面的链接找到详细的说明.  
 如果你是在runtime过程中调整,那么再调整完毕之后,你需要借助force refresh point功能来刷新它们.  
 
-
+抱歉我实在肝不动了...先消极怠工在这里,图大家可以看一下理解一下_(:з」∠)_
 
 ![](https://s1.ax1x.com/2020/08/01/a8vnbt.gif)
 ![](https://s1.ax1x.com/2020/08/01/a8vmDI.gif)
