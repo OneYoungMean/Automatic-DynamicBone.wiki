@@ -19,7 +19,7 @@ A:
 
 迭代次数越高,其对于collider运动轨迹与point的运动轨迹的切片就越密集,这是迭多次的场景:  
 
-https://github.com/OneYoungMean/Automatic-DynamicBone
+![](https://s1.ax1x.com/2020/08/01/aGFCVJ.gif)
 
 ***
 
