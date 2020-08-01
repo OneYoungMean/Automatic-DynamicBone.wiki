@@ -6,9 +6,11 @@
 AutomaticDynamicBone(ADB)的工作流程与DynamicBone有些不同,但是掌握这些并不难.  
 如果你是第一次接触ADB,请同时下载项目自带的Example(通常这些已经包含在内)并解压到你的Asset文件夹下.
 下面我将分别介绍这些场景的使用方式,并通过它们介绍ADB的使用方式. 
-
-
-
+[1.EazyGoing-简单制作一个骨骼布料](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/1.EazyGoing-%E7%AE%80%E5%8D%95%E5%88%B6%E4%BD%9C%E4%B8%80%E4%B8%AA%E9%AA%A8%E9%AA%BC%E5%B8%83%E6%96%99)  
+[2.Change-Different-Constraint-Effect-修改不同的杆件属性](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/2.Change-Different-Constraint-Effect-%E4%BF%AE%E6%94%B9%E4%B8%8D%E5%90%8C%E7%9A%84%E6%9D%86%E4%BB%B6%E5%B1%9E%E6%80%A7)  
+ 
+[3.Change Different Effect 修改不同的效果](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/3.Change-Different-Effect-%E4%BF%AE%E6%94%B9%E4%B8%8D%E5%90%8C%E7%9A%84%E6%95%88%E6%9E%9C)  
+[4 Character Physic Making 制作一个角色!](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/4-Character-Physic-Making-%E5%88%B6%E4%BD%9C%E4%B8%80%E4%B8%AA%E8%A7%92%E8%89%B2!)  
 # 进阶教程 (过气老教程)
 · [入门](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/(%E7%BB%99%E7%8C%AB%E7%9C%8B%E7%9A%84)%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B)  
 · [ADBControll介绍](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/ADBRuntimeController%E4%BB%8B%E7%BB%8D)   
