@@ -17,9 +17,9 @@ A:
 
 高次数的迭代意味更加庞大的性能开销,并随着次数的增多线性增长,但同时也意味着更仔细的分割移动情况与计算新位置.  
 
-迭代次数越高,其对于collider运动轨迹与point的运动轨迹的切片就越密集,这是迭代48次的场景(图中collider在一帧内移动了0.4m,相当等于24m/s):  
+迭代次数越高,其对于collider运动轨迹与point的运动轨迹的切片就越密集,这是迭多次的场景:  
 
-![](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/QA1.gif)
+https://github.com/OneYoungMean/Automatic-DynamicBone
 
 ***
 
