@@ -9,7 +9,7 @@ ADB控制主面板分为运行时与未运行状态
 [效果关联关键词文件(ADBGlobalSetting)]()
 
 ***
-
+## 节点设置
 ### 搜索起始点
 默认为当前脚本的transfrom,当然你可以更改它为你想要的起点
 
@@ -37,106 +37,89 @@ ADB控制主面板分为运行时与未运行状态
 ***
 ### 所有节点坐标 
 所有所识别到的transfrom与其相符合的 _效果设置文件(ADBSetting)_ 组成的列表.  
-请不要尝试修改此列表,请按照正确的工作流程修改ADBSetting.  
+修改此列表并不能使得数据被读取,请按照正确的工作流程修改ADBSetting.  
 
 ***
+## 碰撞体设置  
 
 ### 刷新碰撞体/生成碰撞体  
-识别与生成collider,如果不勾选IsGenerate Collider Automatic,则只是识别子节点上的ADBColliderEditor并输出到一个list中,如果勾选且目标为humaniod,则自动生成可以包括全身的ADBEditorCollider.**该项在Runtime时无效**.  
-* Tip1:先使用Generate Point再运行Generate Collider可以让自动生成的collider拥有更合适的半径(不会挤压到生成的point)  
-* Tip2:如果你恰好苦恼与某处自动生成的碰撞体不太满意,那么这个选项在适合不过了. 
+刷新碰撞体:识别角色root节点下所有的碰撞体文件并返回.  
+生成碰撞体:生成角色全身的碰撞体,并返回识别角色root节点下面所有的碰撞体文件列表,需要勾选 _自动生成全身碰撞体_ 才会出现
+* 请尽量在确保能够正确生成节点以后再使用此选项,碰撞体需要读取节点的数据来控制半径.  
+
+
+### 自动生成全身碰撞体
+通过全身的IK关节的比例,按照一定的系数自动生成全身的碰撞体.  
+由于角色有所不同,所以,生成的碰撞体大部分情况下会出现偏大或者偏小的情况,我并不能保证生成的碰撞体一定就符合你的角色,但是大概能在正确的位置上. 
+ 
+* 该选项在Start()会被调用,假如你勾选了该选项,脚本会在启动的时候自动生成碰撞体.  
+* 如果你已经生成好了全身的碰撞体,请不要勾选此选项.会带来性能上的损失.    
+
+### 以所有节点作为参照
+如果你勾选此选项,碰撞体将会被严格限制半径,不会与任意节点发生接触.  
+反之,碰撞体仍然会以固定节点为参考,保证反复抖动的情况不会发生.  
+
+### 碰撞体列表  
+所有识别到的碰撞体列表,不包括标记为全局的碰撞体.  
+
+### 移除碰撞体&&同时删去碰撞体脚本
+移除碰撞体列表的内容,如果你勾选了同时删去碰撞体脚本,那么脚本会自动**把列表中的碰撞体脚本删除**.  
 
 ***
+## 物理设定 
 
-### Remove All Collider
-移除掉所有的ADBEditorCollider,**包括被识别的Collider**,**该选项不可撤销**
+### 延迟时间 
+脚本在延迟时间后启动物理,最小不能低于0.
 
-***
+### 是否绘制所有辅助线  
+画出所有的点,线,collider以及各种杂七杂八的东西  
+* 该选项还会顺带让你的迭代次数限制增加 
 
-### IsGenerate Collider Automatic
-如上面所提到的,勾选它可以通过Generate Collider**生成可编辑的ADBEditorCollider**,或者**运行游戏来自动生成不可编辑的内部物理Collider**.  
+### 轨迹优化 
+这是一个特殊的优化选项,如果你的设定中有关于刚性的系数为零,请不要采用它.  
+它的主要作用是优化骨骼在高速运动下的轨迹,但是在低速运动下会强烈失真.  
+如果没有特殊要求,请不要使用该功能.  
 
-值得一提的是,由于是根据骨骼之间比例进行计算的,生成的collier大部分情况下会出现偏大或者偏小的情况,这个时候可以**配合Generate Collider来进行修改**,如果你的工作需求非常挑剔,那么这个选项再适合不过你了.
+### 高性能模式
+如果你能够接受两个角色在做同一动作的时候,最终计算的物理轨迹结果不一样,你可以采用该选项,它能让你的性能**至少提高四倍**.  
 
-* Tip1:请**不要**通过Generate Collider生成全身的ADBEditorCollider之后,把自动关掉的IsGenerate Collider Automatic重新勾选,会导致重复的添加.  
-
-### IsGenerate By FixedPoint
-这是一个很特殊的选项,在介绍它之前,容我插入部分代码.  
-```C# 
-            headColliderRadiu = CheckNearstPointToSegment(0.5f * torsoWidth, headCenterPoint, Vector3.zero, ColliderChoice.Head, allPointTrans);
-            runtimeColliders.Add(new SphereCollider(headColliderRadiu, new Vector3(0, 0.5f * torsoWidth, 0),ColliderChoice.Head, head));
-```
-显然,在创建一个collider的时候,**脚本会自动判断碰撞体与一系列点是否在参考距离内**,如果出现包含的情况则会选择最小距离作为半径,由于collider包含point会导致大量的计算消耗,这显然不是大家想看到的,所以这个选项应声而生.  
-
-它的工作方式有两种,**勾选按照**[FixedPoint](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#fixedpoint)**进行判断**,**或者不勾选按照所有的point进行判断**.  
-
-fixedPoint的判断结果通常比allPoint的结果**半径更大**,但是会出现一些意外的挤压;allPoint则**避开了所有的点**,但是可能会暴露一部分皮肤在外.这需要你自己去权衡.  
-
-另外,collider与点的判断方式符合[ColliderChoice](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D#colliderchoice)判断方式,也就是说,如果你的关键词设置中屏蔽了这部分collider,那么在生成这个Collider的过程当中也会屏蔽这部分关键词的Point.
-
-***
-
-### refresh Point
-用于复位所有的点,使用后将会让运动中的点回到最初始的位置上,请在runtime中使用.
-
-***
-
-### force refresh point
-在运行的时候复位所有的point的同时,重新从setting文件中导入数据,并按照最初始的过程重新生成一遍point.这可以使你在运行的时候调试Setting文件,组合出自己想要的效果.
-
-*** 
-
-### Global Setting
-用于导入GlobalSetting文件,可不填.
-如果你没有特殊需要(比如由于关键词冲突需要更换GlobalSetting),可以不用在意它.
-
-***
-
-### isDebug
-画出所有的点,线,collider以及各种杂七杂八的东西
-
-***
-
-### Iteration number
-**迭代次数**,核心功能.更高的迭代次数可以减少额外的拉升,增加仿真的精确程度,提高碰撞的精确性,但是会增计算量.一个有用的小技巧是你角色移动的最大速度(m/s)等于这个数值.低于16次迭代所带来的性能消耗忽略不计.   
+### 迭代次数
+**迭代次数**,核心功能.原理是对预期的路径进行切片,获得每次切片中更加精确的结果,更高的迭代次数可以减少额外的拉升,增加仿真的精确程度,提高碰撞的精确性,但是会增计算量.
 ![](https://s1.ax1x.com/2020/08/01/aGFCVJ.gif)
 ***
 
-### delay time
-运行前的准备延迟,如果你需要延迟一点时间运行可以调节它.
+### 风力
+
+添加一个风力.  
+抱歉我的风力写的太差了,你或许可以写的好XD.  
+
+### 碰撞模式 
+按照性能开支从高到低,大概顺序是
+全体碰撞>仅杆件碰撞>=仅节点碰撞>不计算碰撞  
+计算杆件碰撞与计算节点碰撞的原理不同,前者是保证杆件不会进入碰撞体内,后者则是保证节点不会进入碰撞体内.前者的精确度比后者高,但是性能开支有一点微小的提升.    
 
 ***
 
-### windForcePower
-给与骨骼一个随机的风力
-
-***
-
-### Collision Quantity
-用于计算碰撞的方式,其中:  
-Accuate是计算整个constraint,精确但是计算量大.  
-
-Fast是计算Constraint的两端,快但是不精确(容易穿模)  
-
-Null是不计算collider.适合大众NPC使用.
-***
 
 ## 如何在runtime的时候添加该脚本
 ```C#
+    void Awake()
+    {
     createPhysicalControll = animatorObj.AddComponent<ADBRuntimeController>();
     createPhysicalControll.generateKeyWordWhiteList = new List<string>() { "hair", "bang", "etc" };
     //OYM：默认为hair,skirt,置空则会采用ADBGlobalSetting文件的default key
     createPhysicalControll.generateKeyWordBlackList = new List<string>() { "mesh"};//OYM：默认为ik,可不填
     createPhysicalControll.blackListOfGenerateTransform = new List<Transform>();//OYM：一般这个选项很少用到,可不填
     createPhysicalControll.iteration = 16;//OYM：默认为4,可不填
-    createPhysicalControll.windScale = 0.2f;//OYM：默认为0.5,可不填
     createPhysicalControll.isGenerateColliderAutomaitc = true;//OYM：默认为true,可不填
     createPhysicalControll.isGenerateByFixedPoint = false;//OYM：默认为true,可不填
     //OYM：最好在Awake当中运行,在start当中可能会出现抢跑现象
+    }
+    void Update()
+    { 
+    createPhysicalControll.AddForce(vecotr3.forward);
+        //OYM：你可以用AddForce来给你的物理系统添加一个力 .  
+    }
 ```
-## 已知存在的问题
-如果你认为通过单个父物体可以给多个角色添加物理效果的话,**请尽量不要这么做**!  
-对于ADBColliderController来说,这代表着"所有角色的colldier会与所有角色的constraint/point发生碰撞哦",**计算量会以n^2的方式上升**.  
-如果你希望两个角色相互之间有交互,你可以按照:  
-如上的解决方式(x)  
+
    
