@@ -1,6 +1,10 @@
 # 概述
-## 概观
-ADBRuntimeController负责收集和生成各种point,constrant以及collider,并提供了各种用于生成的选项.
+(ADB控制主面板)ADBRuntimeController是你与ADB物理核心进行交互的地方.  
+ADBRuntimeController负责收集和生成各种节点,杆件以及碰撞体,并提供了各种用于生成的选项.  
+ADB控制主面板分为运行时与未运行状态
+## 未运行状态
+![](https://s1.ax1x.com/2020/08/02/atmnM9.png)
+
 ![4](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A4.png)
 ## 选项介绍
 ### name
