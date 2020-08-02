@@ -5,40 +5,43 @@ ADB控制主面板分为运行时与未运行状态
 ## 未运行状态
 ![](https://s1.ax1x.com/2020/08/02/atmnM9.png)
 
-![4](https://github.com/OneYoungMean/AutomaticDynamicBone/blob/master/Manual%20GIF/A4.png)
-## 选项介绍
-### name
-名字,默认为transform.name.  
+### 全局关联设置
+[效果关联关键词文件(ADBGlobalSetting)]()
 
 ***
 
-### parent Transform
-默认为transform,可以更改为你想识别角色的transform.  
+### 搜索起始点
+默认为当前脚本的transfrom,当然你可以更改它为你想要的起点
 
 ***
 
-### NameKeyword
-识别作用的[关键词](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%E7%BB%86%E8%8A%82%E8%A1%A5%E5%85%85#%E5%85%B3%E9%94%AE%E8%AF%8D),**作为用于识别transform的判断条件**,包含该关键词的节点将会被识别,不区分大小写.
+### 识别关键词
+识别作用的关键词,**如果transform的名字中包含该关键词,那么它则会被识别成带有物理效果的节点**,包含该关键词的节点将会被识别,不区分大小写.
 
 ***
   
-### Transform BlackList 
-优先级高于keyword的transform的黑名单,被标记的transform将不会被识别与搜索子节点
+### 节点黑名单 
+被标记的transform将不会被识别(但仍然会搜索其子节点)
 
 ***
 
-### Name Keyword BlackList
-优先级高于NameKeyword的黑名单,包含被标记的关键词讲不会被识别与搜索子节点
+### 关键词黑名单
+被标记的关键词将不会被识别(但仍然会搜索其子节点)
 
 ***
 
-### Generate Point
-根据条件生成的point与constraint,如果生成正确,你可以看到不同颜色的线条所代表的Constraint.**该项在runtime时无效**.
+### 生成节点数据
+根据条件生成的节点与杆件,如果生成正确,你可以看到不同颜色的线条所代表的杆件.  
+该项会在start()中自动运行.会在 _生成碰撞体_ 中自动运行.  
 
+***
+### 所有节点坐标 
+所有所识别到的transfrom与其相符合的 _效果设置文件(ADBSetting)_ 组成的列表.  
+请不要尝试修改此列表,请按照正确的工作流程修改ADBSetting.  
 
 ***
 
-### Generate Collider
+### 刷新碰撞体/生成碰撞体  
 识别与生成collider,如果不勾选IsGenerate Collider Automatic,则只是识别子节点上的ADBColliderEditor并输出到一个list中,如果勾选且目标为humaniod,则自动生成可以包括全身的ADBEditorCollider.**该项在Runtime时无效**.  
 * Tip1:先使用Generate Point再运行Generate Collider可以让自动生成的collider拥有更合适的半径(不会挤压到生成的point)  
 * Tip2:如果你恰好苦恼与某处自动生成的碰撞体不太满意,那么这个选项在适合不过了. 
