@@ -5,7 +5,7 @@
 # 基础教程(请配合Example使用)
 
 AutomaticDynamicBone(ADB)的工作流程与DynamicBone有些不同,但是掌握这些并不难.  
-如果你是第一次接触ADB,请同时下载项目自带的[Example](https://wws.lanzous.com/iotvcf8d3mb)并解压到你的Asset文件夹下.
+如果你是第一次接触ADB,请同时下载[ADB案例](https://wws.lanzous.com/iotvcf8d3mb)并解压到你的Asset文件夹下.
 下面我将分别介绍这些场景的使用方式,并通过它们介绍ADB的使用方式.   
 [1.EazyGoing-简单制作一个骨骼布料](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/1.EazyGoing-%E7%AE%80%E5%8D%95%E5%88%B6%E4%BD%9C%E4%B8%80%E4%B8%AA%E9%AA%A8%E9%AA%BC%E5%B8%83%E6%96%99)  
 [2.Change-Different-Constraint-Effect-修改不同的杆件属性](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/2.Change-Different-Constraint-Effect-%E4%BF%AE%E6%94%B9%E4%B8%8D%E5%90%8C%E7%9A%84%E6%9D%86%E4%BB%B6%E5%B1%9E%E6%80%A7)  
