@@ -2,7 +2,7 @@
 本教程含有大量的gif图,请勿在流量下观看.  
 如果你无法加载gif图,请换个时间段或者科学上网查看.   
 
-# 基础教程(请配合Example使用)
+# 基础教程
 
 AutomaticDynamicBone(ADB)的工作流程与DynamicBone有些不同,但是掌握这些并不难.  
 如果你是第一次接触ADB,请同时下载[ADB案例](https://wws.lanzous.com/iotvcf8d3mb)并解压到你的Asset文件夹下.
@@ -13,7 +13,7 @@ AutomaticDynamicBone(ADB)的工作流程与DynamicBone有些不同,但是掌握�
 [4 Character Physic Making 制作一个角色!](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/4-Character-Physic-Making-%E5%88%B6%E4%BD%9C%E4%B8%80%E4%B8%AA%E8%A7%92%E8%89%B2!)  
 [5 Character Dance Test && 6 MultiCharacter 动作测与多人测试 以及一些感谢](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/5-Character-Dance-Test-&&-6-MultiCharacter-%E5%8A%A8%E4%BD%9C%E6%B5%8B%E4%B8%8E%E5%A4%9A%E4%BA%BA%E6%B5%8B%E8%AF%95-%E4%BB%A5%E5%8F%8A%E4%B8%80%E4%BA%9B%E6%84%9F%E8%B0%A2)  
 # 进阶教程 (过气老教程)
-· [入门](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/(%E7%BB%99%E7%8C%AB%E7%9C%8B%E7%9A%84)%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B)  
+  
 · [ADBControll介绍](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/ADBRuntimeController%E4%BB%8B%E7%BB%8D)   
 · [ADBCollider介绍](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/ADBEditorCollider%E4%BB%8B%E7%BB%8D)   
 · [ADBSetting介绍](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D)   
