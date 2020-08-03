@@ -54,3 +54,4 @@ ADBEditorCollider是ADB内置的碰撞体类型,用于编辑碰撞体的类型,�
 ## 使用事项
 1. 添加ADBEditorCollider的方式有两种:**位于ADB主控制(ADBRuntimeController)脚本的子物体上,或者标记为全局碰撞体**.前者只能被该ADBRuntimeController识别,后者可以被所有的ADBRuntimeController识别.  
 2. 任何在运行中过程中对ADBEditorCollider修改无效.  
+3.[为什么我的碰撞体无效?](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/Q&A#q%E4%B8%BA%E4%BB%80%E4%B9%88%E6%88%91%E7%9A%84%E7%A2%B0%E6%92%9E%E4%BD%93%E6%97%A0%E6%95%88)
