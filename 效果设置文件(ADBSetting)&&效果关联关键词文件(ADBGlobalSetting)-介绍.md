@@ -147,6 +147,8 @@ ADBSetting大致可以分为三部分:
 如果你想在身体与背部添加一个大号的胶囊体碰撞体防止背部头发穿模,但是又怕这个碰撞体影响到裙子,那么这个选项再适合不过了.  
 
 自动生成的ADBEditorCollider会给出生成部位的属性,手动添加的ADBEditorCollider的ColldierChoice则会默认为Other.   
+***
+***
 
 ## ADB Gloabl Setting 概述
 ![](https://s1.ax1x.com/2020/08/02/atmVGF.png)
