@@ -7,7 +7,7 @@ ADB控制主面板分为运行时与未运行状态
 ![](https://s1.ax1x.com/2020/08/02/atmnM9.png)
 
 ### 全局关联设置
-[效果关联关键词文件(ADBGlobalSetting)]()
+[效果关联关键词文件(ADBGlobalSetting)](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/%E6%95%88%E6%9E%9C%E8%AE%BE%E7%BD%AE%E6%96%87%E4%BB%B6(ADBSetting)&&%E6%95%88%E6%9E%9C%E5%85%B3%E8%81%94%E5%85%B3%E9%94%AE%E8%AF%8D%E6%96%87%E4%BB%B6(ADBGlobalSetting)-%E4%BB%8B%E7%BB%8D#adb-gloabl-setting-%E6%A6%82%E8%BF%B0)
 
 ***
 ## 节点设置
@@ -101,7 +101,7 @@ ADB控制主面板分为运行时与未运行状态
 ![](https://s1.ax1x.com/2020/08/02/atmexJ.png)  
 
 ### 全局关联设置
-[效果关联关键词文件(ADBGlobalSetting)]()  
+[效果关联关键词文件(ADBGlobalSetting)](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/%E6%95%88%E6%9E%9C%E8%AE%BE%E7%BD%AE%E6%96%87%E4%BB%B6(ADBSetting)&&%E6%95%88%E6%9E%9C%E5%85%B3%E8%81%94%E5%85%B3%E9%94%AE%E8%AF%8D%E6%96%87%E4%BB%B6(ADBGlobalSetting)-%E4%BB%8B%E7%BB%8D#adb-gloabl-setting-%E6%A6%82%E8%BF%B0)  
 
 ### 重置所有节点位置
 恢复所有节点的初始位置,初始化内部物理系统.  
