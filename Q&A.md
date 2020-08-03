@@ -38,15 +38,15 @@ A:建议依次检查以下几个方面:
 
 ***
 
-## Q为什么我的Collider无效?  
+## Q为什么我的碰撞体无效?  
 
 A:Collider是否与骨骼发生碰撞一共有三个参数在控制 :  
 
-1.ADBEditorCollider上的是否打开属性  
+1.ADBEditorCollider上的是否开启选项.    
 
-2.[碰撞体属性](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D#colliderchoice)  
+2.碰撞体属性与目标骨骼的接受碰撞体的属性不符合.  
 
-3.主面板上的碰撞模式选项被设置成不计算碰撞
+3.主面板上的碰撞模式选项为成不计算碰撞.   
 
 ***
 
