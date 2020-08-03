@@ -14,11 +14,12 @@ AutomaticDynamicBone(ADB)的工作流程与DynamicBone有些不同,但是掌握�
 [5 Character Dance Test && 6 MultiCharacter 动作测与多人测试 以及一些感谢](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/5-Character-Dance-Test-&&-6-MultiCharacter-%E5%8A%A8%E4%BD%9C%E6%B5%8B%E4%B8%8E%E5%A4%9A%E4%BA%BA%E6%B5%8B%E8%AF%95-%E4%BB%A5%E5%8F%8A%E4%B8%80%E4%BA%9B%E6%84%9F%E8%B0%A2)  
 # 进阶教程 (过气老教程)
   
-· [ADBControll介绍](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/ADBRuntimeController%E4%BB%8B%E7%BB%8D)   
-· [ADBCollider介绍](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/ADBEditorCollider%E4%BB%8B%E7%BB%8D)   
-· [ADBSetting介绍](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/%5B%E8%BF%9B%E9%98%B6%5DADBSetting%E4%BB%8B%E7%BB%8D)   
-· [细节补充](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/细节补充)   
+· [6 ADBRuntimeController介绍](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/6.%E7%A2%B0%E6%92%9E%E4%BD%93(ADBEditorCollider)%E4%BB%8B%E7%BB%8D)   
+· [7 ADBEditorCollider介绍](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/6.%E7%A2%B0%E6%92%9E%E4%BD%93(ADBEditorCollider)%E4%BB%8B%E7%BB%8D)   
+· [8 ADBSetting&&ADBGlobalSetting介绍](https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/8.%E6%95%88%E6%9E%9C%E8%AE%BE%E7%BD%AE%E6%96%87%E4%BB%B6(ADBSetting)&&%E6%95%88%E6%9E%9C%E5%85%B3%E8%81%94%E5%85%B3%E9%94%AE%E8%AF%8D%E6%96%87%E4%BB%B6(ADBGlobalSetting)-%E4%BB%8B%E7%BB%8D)   
 · [Q&A](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/Q&A)   
+· [细节补充](https://github.com/OneYoungMean/AutomaticDynamicBone/wiki/细节补充)   
+
 
 ## 一些作者想说的话
 
