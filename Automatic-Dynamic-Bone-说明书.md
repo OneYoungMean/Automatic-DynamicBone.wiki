@@ -1,5 +1,4 @@
 # Automatic Dynamic Bone 说明书
-网页版:https://github.com/OneYoungMean/Automatic-DynamicBone/wiki/Automatic-Dynamic-Bone-%E8%AF%B4%E6%98%8E%E4%B9%A6
 
 ## 概述
 AutomaticDynamicBone物理系统(以下简称ADB)是一套基于unity job系统的布料骨骼物理系统插件,用来提供实时的骨骼布料物理效果,可以用来模拟裙子,头发,挂坠等带骨骼的物理运动.
