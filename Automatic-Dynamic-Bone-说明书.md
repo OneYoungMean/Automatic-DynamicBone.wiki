@@ -1,7 +1,7 @@
 # Automatic Dynamic Bone 说明书
 
 ## 概述
-AutomaticDynamicBone物理系统(以下简称ADB)是一套基于unity job系统的布料骨骼物理系统插件,用来提供实时的骨骼布料物理效果,可以用来模拟裙子,头发,挂坠等带骨骼的物理运动.
+AutomaticDynamicBone物理系统(以下简称ADB)是一套基于unity job系统的布料骨骼物理系统插件,该插件提供一套轻量级的布料物理系统,可以用来模拟裙子,头发,挂坠等带骨骼的物理运动.
 - 支持基础的物理骨骼运动,并同时支持基于重力的弹簧质点物理系统的效果与基于弹簧骨骼的SpringBone物理的效果(尽管这二者底层会出现一些冲突)
 - 支持节点物理/杆件物理两种不同模式
 - 支持单线程/多线程/并发切换
@@ -9,6 +9,15 @@ AutomaticDynamicBone物理系统(以下简称ADB)是一套基于unity job系统�
 - 支持球体/胶囊体/立方体碰撞体碰撞
 - 支持运行时生成/编辑物理系统
 - 额外的一键生成人形Avatar的碰撞体功能  
+
+## 特点
+- **非常轻量,非常的块,比xx cloth还要快,开销极低**
+- 丰富的参数设置,物理的运动与非物理的运动系统并存,你可以以任意比例调整他们的比值.
+- 开箱即用,兼容win,Android,ios等绝大部分unity所兼容的平台.
+- 符合直观逻辑的操作界面与操作方式,以及面板上的操作提示.
+- 与unity并存的碰撞体系统,无需添加任何内置系统,仅需使用unity碰撞体即可.
+- 允许runtime下调整一切,包括创建/销毁物理系统当中任意物体.
+- 运行过程几乎不产生GC.
 
 ## 快速开始
 ![Untitled Diagram drawio](https://user-images.githubusercontent.com/44113189/154475319-50440268-c4fc-480e-ac8a-ef8a05e33fa4.png)
@@ -177,6 +186,7 @@ AutomaticDynamicBone物理系统(以下简称ADB)是一套基于unity job系统�
 2. 如果你发现骨骼震颤,有可能是因为碰撞体卡住,也有可能是因为物理参数出现冲突.
 3. 绝大部分inspector的参数都是可以双击访问的,你可以用它快速定位你的物理设置文件.
 4. 你可以把已经制作好物理效果的物体制作成prefab,它仍然能够保留一部分物理效果,即使你移除物理设置文件,或者不是在你的电脑上.
+5. 优化的小技巧:关闭jobs debugger,打开burst的enable complication并关闭Native debug mode,ADB Chain Runtime Controller中使用并行模式.
 
 # 目前已知的问题
 1. 物理骨骼无法在碰撞体上静止
