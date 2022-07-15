@@ -13,55 +13,47 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 ## 快速开始
 ![Untitled Diagram drawio](https://user-images.githubusercontent.com/44113189/154475319-50440268-c4fc-480e-ac8a-ef8a05e33fa4.png)
 
-# Automatic Dynamic Bone 组件介绍
+# Automatic Dynamic Bone introduction
 ## ADB Chain Generate Tool 
 ![image](https://user-images.githubusercontent.com/44113189/154417906-c8db0bc3-ca9f-4730-8a22-04a9dfc3fd25.png)   
-- ADB Chain Generate Tool 是一个快速生成可被ADB物理识别的物理骨骼的组件.  
-- 该组件通过广度遍历递归搜索所有可能的节点,并按照提供的物理效果.  
-- 所有的搜索方法中,保持关闭的gameobject将不会被识别.  
+- ADB Chain Generate Tool is a component that quickly generates physical bones that can be physically recognized by ADB.
+- This component recursively searches all possible nodes by breadth traversal and follows the provided physics.
+- In all search methods, gameobjects that remain closed will not be recognized.
 
-### 参数介绍
-* **生成器模式** : 提供不同的生成器模式,包括dynamicBone模式,关键词模式,清除模式.  
+### Parameter introduction
+* **Generate Mode** : Provides different generator modes, including dynamicBone mode, keyword mode, clear mode.  
 
-**其中,在DynamicBone模式下**:  
-* **物理效果设置**:生成物理骨骼的物理特征参数,双击可以查看当前物理参数文件,**你不因当将其置空**
-* **搜索起始点**:生成器将会从以下节点进行递归搜索,每一个子节点(包括自身)都会被识别成带有物理效果的骨骼,其中自身将会被识别成与父级节点保持相对位置的固定骨骼. 
-* **生成节点数据**:生成物理骨骼组件,如果你的生成节点数据不起作用,请先清除以生成的物理骨骼.
-* **清除生成的节点数据**:清除由该脚本生成的物理骨骼组件
-* **所有节点坐标**:所有生成的物理骨骼列表,生成的数据将会按照其父级是否相同进行分类. 
+**in DynamicBone mode**:  
+* **Physics Setting**:Generate the physical feature parameters of the physical bone, double-click to view the current physiccs setting file, **you should not leave it null**
+* **Search Start Transform**:The generator will recursively search from the following nodes, each child node (including itself) will be recognized as a bone with physical effects, and itself will be recognized as a fixed bone that maintains a relative position to the parent node.
+* **Generate Physics Data**:Generate physical bone components, if it does not work, please clear the generated physical bones first.
+* **Clear Generate Data**:Clear generated node data
+* **All Transform**:A list of all generated physical bones the generator has, the generated data will be grouped according to whether their parents are the same or not.
  ***
 
-**在关键词模式下**:  
-* **全局关联设置**:提供生成物理骨骼的全局关联设置,请参考ADBSettingLinker文件介绍
-* **识别关键词**:所有名字包含该关键词的骨骼将会识别成带有物理效果的骨骼,如果该项保持空,则会采用ADBSettingLinker中所提供的的关键词.
-* **节点黑名单**:当搜索到该节点时,不再向下递归搜索.
-* **生成节点数据**:生成物理骨骼组件,如果你的生成节点数据不起作用,请先清除以生成的物理骨骼.
-* **清除生成的节点数据**:清除由该脚本生成的物理骨骼组件
- ***
-**在清除模式下**:
-* **清除所有节点数据**:你将会清除当前gameobject及其子物体所有的物理骨骼数据.
+**Clear mode**:
+* **Clear all physics data**:Will clear all physical bone data of the current gameobject and its child objects
 
 ## ADB Chain Runtime Controller
 ![image](https://user-images.githubusercontent.com/44113189/154422909-2101d9a4-cb35-49ce-a776-91c7b51b8c02.png)  
-- ADB Chain Runtime Controller 用于在runtime下创建独立物理内核,识别生成的物理数据并进行处理的组件,并提供一系列物理控制参数.  
-- 每一个ADB Chain Runtime Controller都会创建一个局部区域的物理内核,并可以随时停止或者开启.
-- ADB Chain Runtime Controller会搜索当前gameobjet与其子物体所有的物理骨骼,并传入物理内核.  
-- ADB Chain Runtime Controller会每帧检测所有潜在可能发生碰撞的碰撞体,并传入物理内核.  
-- 当ADB Chain Runtime Controller没有检测到任何物理骨骼,或其父节点及更高层也存在ADB Chain Runtime Controller组件时,当前组件将不会执行. 
-- 出于jobs安全检查等问题,请不要对ADB Chain Runtime Controller使用DestoryImmediately .
+- ADB Chain Runtime Controller is used to create an independent physical core under runtime, identify the components that generate physical data and process it, and provide a series of physical control parameters. 
+- Each ADB Chain Runtime Controller creates a local area of the physical core, which can be stopped or started at any time.
+- The ADB Chain Runtime Controller will search for all the physical bones of the current gameobjet and its children, and pass it into the physical kernel.
+- ADB Chain Runtime Controller will detect all potential collision bodies every frame and pass them into the physics kernel.
+- Due to issues such as jobs security checks.Please do not use DestoryImmediately for ADB Chain Runtime Controller.
 
 
-### 参数介绍
-**其中,当Unity处于Editor当中时(绿色)**:
-* **所有节点坐标**:所有被搜索到的物理骨骼.
-* **所有碰撞体坐标**:当前gameobject下所有被搜索到的碰撞体,由于物理一些限制,你只能在处于unity runtime中才能看到所有潜在碰撞体.
-* **迭代次数**:每一帧物理执行将会进行迭代的次数,越高的次数对物理效果越好,抗穿模效果越高,同时也会带来较大的性能开销.~~目前过高次数的迭代中碰撞会存在一些bug~~
-* **是否在多线程运行**:是否采用unity job 提供的多线程系统进行异步运行,该选项会带来一些不稳定的运动干扰,并极大提高性能.
-* **并行模式**:是否采用unity job 提供的多线程系统进行并行运行,该选项会带来更多不稳定的运动干扰,并极大极大提高性能.
-* **更新模式**:选择物理更新的执行方法,提供Update更新,FixedUpdate更新,LateUpdate更新,其中LateUpdate采用UnscaledTime进行更新.
-* **碰撞模式**:选择物理系统进行碰撞,节点碰撞将会将骨骼视为球状的节点,杆件碰撞会将节点之间的骨骼视为杆件进行碰撞,全体碰撞将会同时计算两者,注意该选项将会在多线程下导致细微的运动差异.
-* **平滑时间**:用于平滑每一帧时间变化的缓冲.
-* **轨迹优化**:一个向内部物理传参的示例参数,注意该选项为实验性选项
+### Parameter introduction
+**Unity is in the Editor (green UI)**:
+* **all Transform**:All searched physical bones.
+* **all Collider Transform**:All the searched colliders under the current gameobject, due to some limitations of physics, you can only see all potential colliders in the unity runtime.
+* **Iteration Moode**:The number of iterations that will be performed for each frame of physical execution. The higher the number of times, the better the physical effect, the higher the anti-die effect, and the greater the performance overhead.
+* **Run Async**:Whether to use the multi-threaded system provided by unity job for asynchronous operation, this option will bring some unstable motion interference and greatly improve performance.
+* **Run Parallel**:Whether to use the multi-threaded system provided by unity job to run in parallel, this option will bring more unstable motion interference and greatly improve performance.
+* **Update mode**:Select the execution method of physical update, provide Update update, FixedUpdate update, LateUpdate update, where LateUpdate uses UnscaledTime to update.
+* **ColliderMode**:Select the physics system to collide, the node collision will treat the bones as spherical nodes, the rod collision will treat the bones between nodes as rods for collision, and the overall collision will calculate both at the same time, note that this option will be in the Causes subtle motion differences under multithreading.
+* **Smooth Time**:A buffer used to smooth out deltatime per frame.
+* **Optimize T**:一个向内部物理传参的示例参数,注意该选项为实验性选项
 * **时间比率**:调整物理模拟的单位时长,注意该选项为实验性选项
 * **风力**:提供一个简单的风力变化
 * **是否绘制所有辅助线**:绘制当前所有的物理组件的gizmo
