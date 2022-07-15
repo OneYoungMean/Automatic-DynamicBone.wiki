@@ -1,21 +1,14 @@
-# Automatic Dynamic Bone 说明书
+# BVA SpringBone Manual
 
-### 概述
-AutomaticDynamicBone物理系统(以下简称ADB)是一套基于unity job系统的布料骨骼物理系统插件,该插件提供一套轻量级的布料物理系统,可以用来模拟裙子,头发,挂坠等带骨骼的物理运动.
-- 支持基础的物理骨骼运动,并同时支持基于重力的弹簧质点物理系统的效果与基于弹簧骨骼的SpringBone物理的效果(尽管这二者底层会出现一些冲突)
-- 支持节点物理/杆件物理两种不同模式
-- 支持单线程/多线程/并发切换
-- 支持球体/胶囊体/立方体碰撞体碰撞
-- 支持运行时编辑/创建新的物理系统
-- 额外的一键生成人形Avatar的碰撞体功能  
-
-### 特点
-- **非常轻量,非常的快,比xx cloth还要快,且开销极低**
-- 丰富的参数设置,物理的运动与非物理的运动系统并存,你可以以任意比例调整他们的比值.
-- 开箱即用,符合直观逻辑的操作界面与操作方式,以及面板上的操作提示.
-- 采用C#编写,支持win Android,ios等untiy 支持的绝大多数平台.
-- 允许runtime下调整一切,包括创建/销毁物理系统当中任意物体.
-- 运行过程几乎不产生GC.
+### Abstract
+BVA SpringBone is a spring bone physics system plug-in based on the unity job system, which provides a lightweight cloth physics system that can be used to simulate physical movements with bones such as skirts, hair, pendants, etc.
+- Supports the basic physical bone movement and supports both the effects of the gravity-based spring particle physics system and the springbone-based springbone physics.
+- Support two different modes of point physics/constraint physics.
+- Support single thread/multi thread/parallel switching.
+- Support sphere/capsule/cube(OBB) collider collision.
+- Support PC/IOS/Android/WebGL and other unity platforms.
+- Lightweight, fast, almost no GC is generated during the running process.
+- Additional one-click generation of humanoid Avatar's collision body function .
 
 ## 快速开始
 ![Untitled Diagram drawio](https://user-images.githubusercontent.com/44113189/154475319-50440268-c4fc-480e-ac8a-ef8a05e33fa4.png)
