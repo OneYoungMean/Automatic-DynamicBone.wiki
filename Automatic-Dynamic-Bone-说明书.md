@@ -10,20 +10,22 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 - Lightweight, fast, almost no GC is generated during the running process.
 - Additional one-click generation of humanoid Avatar's collision body function .
 
-## 快速开始
-![Untitled Diagram drawio](https://user-images.githubusercontent.com/44113189/154475319-50440268-c4fc-480e-ac8a-ef8a05e33fa4.png)
+## Quick Start
 
 # Automatic Dynamic Bone introduction
 ## ADB Chain Generate Tool 
-![image](https://user-images.githubusercontent.com/44113189/154417906-c8db0bc3-ca9f-4730-8a22-04a9dfc3fd25.png)   
+![image](https://s1.ax1x.com/2022/07/27/vpZBTK.png)   
 - ADB Chain Generate Tool is a component that quickly generates physical bones that can be physically recognized by ADB.
 - This component recursively searches all possible nodes by breadth traversal and follows the provided physics.
-- In all search methods, gameobjects that remain closed will not be recognized.
 
 ### Parameter introduction
 * **Generate Mode** : Provides different generator modes, including dynamicBone mode, keyword mode, clear mode.  
+ ***
+**Select Mode**
+![image](https://user-images.githubusercontent.com/44113189/181206548-a5c60335-307b-4cb2-a061-5765cfba3694.png)
 
-**in DynamicBone mode**:  
+ ***
+**DynamicBone mode**: Provides an importer similar to dynamicBone.  
 * **Physics Setting**:Generate the physical feature parameters of the physical bone, double-click to view the current physiccs setting file, **you should not leave it null**
 * **Search Start Transform**:The generator will recursively search from the following nodes, each child node (including itself) will be recognized as a bone with physical effects, and itself will be recognized as a fixed bone that maintains a relative position to the parent node.
 * **Generate Physics Data**:Generate physical bone components, if it does not work, please clear the generated physical bones first.
@@ -31,11 +33,13 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 * **All Transform**:A list of all generated physical bones the generator has, the generated data will be grouped according to whether their parents are the same or not.
  ***
 
-**Clear mode**:
+**Key Word mode**:  Provides a tool to import physical bones by keyword,it is Obstacle.  
+ ***
+**Clear mode**: Force clear all physics bones under this node  
 * **Clear all physics data**:Will clear all physical bone data of the current gameobject and its child objects
 
 ## ADB Chain Runtime Controller
-![image](https://user-images.githubusercontent.com/44113189/154422909-2101d9a4-cb35-49ce-a776-91c7b51b8c02.png)  
+![image](https://s1.ax1x.com/2022/07/27/vpVtqP.png)  
 - ADB Chain Runtime Controller is used to create an independent physical core under runtime, identify the components that generate physical data and process it, and provide a series of physical control parameters. 
 - Each ADB Chain Runtime Controller creates a local area of the physical core, which can be stopped or started at any time.
 - The ADB Chain Runtime Controller will search for all the physical bones of the current gameobjet and its children, and pass it into the physical kernel.
@@ -74,7 +78,7 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 * **是否绘制所有辅助线**:绘制当前所有的物理组件的gizmo和内部物理系统的Gizmo,包括: 所有骨骼, 所有节点,所有识别到的碰撞体的AABB,所有物理系统内的所有节点
 
 ## ADB Collider Generate Tool
-![image](https://user-images.githubusercontent.com/44113189/154433567-5ca21814-816c-4b00-8e79-b79db1bc1f74.png)  
+![image](https://s1.ax1x.com/2022/07/27/vpVUVf.png)  
 - ADB Chain Runtime Controller 用于自动识别人型Avatar,并创建覆盖角色全身的碰撞体.  
 - 该组件会自动读取已经生成的物理骨骼数据,并根据其是否在碰撞体内,动态调整生成的碰撞体大小.  
 - 该组件会生成15个碰撞体.  
@@ -91,7 +95,6 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 * **包括不是自动生成的碰撞体** :删除内gameobjet或其子物体上有ADBColliderReader脚本及其引用的碰撞体.
 
 ## ADB Collider Reader
-![image](https://user-images.githubusercontent.com/44113189/154433939-a3f9a796-b4eb-43ef-b203-5d4631ba074e.png)  
 - ADB Collider Reader组件是一个用于标记可以被ADB物理识别的Unity碰撞体的组件.   
 - ADB Collider Reader标记的碰撞体将会与ADB物理系统进行交互.  
 - 所有ADB Collider Reader将会在FixedUpdate更新数据.
@@ -110,7 +113,7 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 * **碰撞体属性** : 有点类似于unity的mask属性,只有与物理骨骼的物理设置存在相同mask才会发生碰撞,该选项可以提高性能/做一些复杂的物理效果.
 
 ## ADB Physics Setting
-![image](https://user-images.githubusercontent.com/44113189/154436391-5e9b2a77-bd68-47e1-95be-de88e6edaada.png)  
+![image](https://s1.ax1x.com/2022/07/27/vpVaa8.png)  
 - ADB Physics Setting 是一个以scriptObject保存在本地的物理设置文件,提供在生成物理骨骼时的物理设置参数,在Resource/Setting下面可以找到一部分示例参数.
 - ADB Physics Setting 可以通过右键/Create/ADB/ADB Setting进行创建.   
 - ADB Physics Setting 的参数列表很长,但是大多数用不上.  
@@ -158,12 +161,6 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 * **固定节点是否冻结旋转**:固定的骨骼将不会发生旋转.
 * **接收以下种类的碰撞体**:类似于Mask,被标记的collider上同样也有一个该属性,与其有相同选项将会参与计算,用于提高性能与制作一些复杂物理效果.
 
-## ADB Setting Linker 
-![image](https://user-images.githubusercontent.com/44113189/154473460-81a424b8-617f-4714-a6cb-0892c77aba0c.png)  
-- ADB Setting Linker 是一个特殊的组件,用于关联关键词与物理设置之间的联系,提供关键词模式下快速生成物理效果的方式. 
-- 一个关联器可以包含多个容器,一个容器可以包含一个物理效果与多个关键词.  
-- 如果没有在任何部分找到关键词,将会采用默认物理设定.  
-
 # Automatic Dynamic Bone 一些小技巧
 1. 你可以在runtime模式下调整物理效果,并保存下来,只需要再修改物理设置之后按下"重置所有节点数据并重新运行"按钮即可.
 2. 如果你发现骨骼震颤,有可能是因为碰撞体卡住,也有可能是因为物理参数出现冲突.
@@ -172,6 +169,4 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 5. 优化的小技巧:关闭jobs debugger,打开burst的enable complication并关闭Native debug mode,ADB Chain Runtime Controller中使用并行模式.
 
 # 目前已知的问题
-1. 物理骨骼无法在碰撞体上静止
-2. 过高的摩擦力会导致物理骨骼在碰撞体上弹起来.
-3. 不支持物理骨骼/碰撞体非等倍率的缩放
+1. 不支持物理骨骼/碰撞体非等倍率的缩放
