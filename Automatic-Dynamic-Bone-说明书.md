@@ -154,7 +154,8 @@ Point's Physics,include gravity,stiffness,etc.
 * **Velocity Increase**:Increase the physical impact of bone speed.
 * **Friction**:The resistance scale of the bone to move on the collider.
 * **Add Force Scale**:The effect of the force on the physics bone from the wind, or by calling Addforce.
-* **Point Radius**:bone's radius.
+* **Point Radius**:bone's radius.There is no collision between bone and bone.
+
 
 #### Stick Setting
 Create a constraint between the two bones, the stick will generate a force to prevent it from being too long or too short.
@@ -167,21 +168,20 @@ Create a constraint between the two bones, the stick will generate a force to pr
 
 
 **Enable Stick Collider**:Allows the stick to have a physical volume that is the average of the head bone at tail bone's radius.
-**Enable loop**:Whether the bone's is a ring.
+**Enable loop**:Whether the bones are connected end to end, if so, a stick is created between it.
 **Stick Range**:Keep stick length range.
-**拉伸值/收缩值**:杆件由于拉伸/收缩产生的力的系数.  
+**Shrink Scale/Stretch Scale**:Stick Shrink/Stretch Scale. 
 
-#### 其他设置
-* **生成虚拟节点**:在最末端创建一个不存在的骨骼,用于驱动上一级骨骼的旋转,适用于没有子节点或者末端但需要旋转的骨骼.
-* **允许虚拟节点生成其他杆件**:允许不存在的骨骼与其他骨骼通过杆件链接,默认与父骨骼以垂直相邻的杆件链接.
-* **虚拟杆件长度**:不存在的骨骼与父节点之间的长度.
-* **强制末端朝下**:不存在的骨骼将朝下生成,默认以上一级骨骼的朝向.
-* **自动计算节点质量**:自动计算每一个节点的质量,请不要勾选此选项.
-* **质量曲线**:用于控制每一个节点的质量的曲线
-* **重力**:重力方向
-* **固定节点是否冻结旋转**:固定的骨骼将不会发生旋转.
-* **接收以下种类的碰撞体**:类似于Mask,被标记的collider上同样也有一个该属性,与其有相同选项将会参与计算,用于提高性能与制作一些复杂物理效果.
-
+#### Other Setting
+* **Generate Virtual Transform**:Create a non-existent bone at the very end to drive the rotation of the upper-level bone, suitable for bones that have no child nodes or ends but need to be rotated.
+* **Allow Vritual Transform Use Other Stick**:Allows Virtual Bone to link with other bones through members. By false, it is linked to the parent bone with vertically adjacent members.
+* **Virtual Stick Length**:Vritual Stick localPosition's length.
+* **Virtual Trasform Stick's Direction is Down**:Virtual Stick will generate downward,By false, it is dirention to parent localPosition's direction.
+* **Is Auto Compute Weight**:Automatically calculate the mass of each bone.
+* **Weight Curve**:The curve used to control the quality of each bone.
+* **Gravity Direction**:Gravity force direction.
+* **Is Freeze Fixed Transform's Rotation**:the root bone will uncompute rotation.
+* **Collider Mask**:Provide a Mask for collision, similar to unity physics mask.
 
 # Current known issues
-[] Does not support scaling of physical bones/colliders with non-uniform magnifications
+- Does not support scaling of physical bones/colliders with non-uniform magnifications
