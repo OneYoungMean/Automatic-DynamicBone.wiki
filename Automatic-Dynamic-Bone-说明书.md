@@ -21,25 +21,35 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 ### Parameter introduction
 * **Generate Mode** : Provides different generator modes, including dynamicBone mode, keyword mode, clear mode.  
  ***
-**Select Mode** : Provides an importer that can be visualized in the scene.Each ball represents the position of the bone, and the color indicates its properties:  
-- ⚪  The white ball indicates that the bone is in an uncomputed state.  
-- 🟢  The green ball indicates that the bone is in operation and has both position and rotation motion.  
-- 🔴  The red ball indicates that the bone is in operation, but no posiiton movement can occur.  
-- 🟡  The yellow ball cannot be selected because is occupied by other Generators or script.
-- ⚫  The Grey ball means the bone cannot be selected,because is HumanBone.  
 ![image](https://user-images.githubusercontent.com/44113189/181206548-a5c60335-307b-4cb2-a061-5765cfba3694.png)
+**Select Mode** : Provides an importer that can be visualized in the scene.
+
+* **OpenMonitor/CloseMonitor**: Open a visualize bone monitor in scene.Each ball represents the position of the bone, and the color indicates its properties,select it can switch its state:  
+- ⚪  The white ball is uncomputed and can be selected.  
+- 🟢  The green ball is the selected bone,it has both position and rotation motion.  
+- 🔴  The red ball is the selected bone, but only rotation motion,it local position is fixed.  
+- 🟡  The yellow ball cannot be selected because it is occupied by other Generators or script.
+- ⚫  The grey ball means the bone cannot be selected,because  is HumanBone.  
+
+* **Generate Physics Data**:Generate physical bone components.
+* **Clear Generate Data**:Clear generated node data.
+* **All Transform**:A list of all generated physical bones the generator has.
 
  ***
+
 **DynamicBone mode**: Provides an importer similar to dynamicBone.
 * **Physics Setting**:Generate the physical feature parameters of the physical bone, double-click to view the current physiccs setting file, **you should not leave it null**
 * **Search Start Transform**:The generator will recursively search from the following nodes, each child node (including itself) will be recognized as a bone with physical effects, and itself will be recognized as a fixed bone that maintains a relative position to the parent node.
-* **Generate Physics Data**:Generate physical bone components, if it does not work, please clear the generated physical bones first.
+* **Generate Physics Data**:Generate physical bone components.
 * **Clear Generate Data**:Clear generated node data
-* **All Transform**:A list of all generated physical bones the generator has, the generated data will be grouped according to whether their parents are the same or not.
+* **All Transform**:A list of all generated physical bones the generator has.
+
  ***
 
 **Key Word mode**:  Provides a tool to import physical bones by keyword,it is Obstacle.  
+
  ***
+
 **Clear mode**: Force clear all physics bones under this node  
 * **Clear all physics data**:Will clear all physical bone data of the current gameobject and its child objects
 
