@@ -11,7 +11,7 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 - Additional one-click generation of humanoid Avatar's collision body function .
 
 ## Quick Start
-`In preparation`
+`In preparing`
 # Automatic Dynamic Bone introduction
 ## ADB Chain Generate Tool 
 ![image](https://s1.ax1x.com/2022/07/27/vpZBTK.png)   
