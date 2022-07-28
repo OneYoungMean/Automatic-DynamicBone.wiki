@@ -96,7 +96,7 @@ BVA SpringBone is a spring bone physics system plug-in based on the unity job sy
 
 ***
 ## ADB Collider Generate Tool
-![image](https://s1.ax1x.com/2022/07/27/vpVUVf.png)  
+![未命名绘图3 drawio (1)](https://user-images.githubusercontent.com/44113189/181411156-1245a7ff-ccf2-45ce-b4eb-63ecd372a3d6.png)
 - The ADB Chain Runtime Controller is used to automatically identify the humanoid Avatar and create a collision body covering the entire body of the character.
 - This component will automatically read the generated physical bone data, and dynamically adjust the size of the generated collider according to whether it is in the collision body.
 - This component generates 15 colliders(open fingure is 45).
