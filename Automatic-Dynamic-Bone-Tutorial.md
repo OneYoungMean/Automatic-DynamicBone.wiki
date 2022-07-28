@@ -184,4 +184,4 @@ Create a constraint between the two bones, the stick will generate a force to pr
 * **Collider Mask**:Provide a Mask for collision, similar to unity physics mask.
 
 # Current known issues
-- Does not support scaling of physical bones/colliders with non-uniform magnifications
+- Does not support non-uniform magnifications scaling of physical bones/colliders.
