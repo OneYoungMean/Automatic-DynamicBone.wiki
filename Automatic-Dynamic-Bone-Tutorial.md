@@ -1,14 +1,14 @@
-# BVA SpringBone Manual
+# Automatic Dynamic Bone Tutorial
 
 ### Abstract
-BVA SpringBone is a spring bone physics system plug-in based on the unity job system, which provides a lightweight cloth physics system that can be used to simulate physical movements with bones such as skirts, hair, pendants, etc.
+Automatic Dynamic Bone is a spring bone physics system plug-in based on the unity job system, which provides a lightweight cloth physics system that can be used to simulate physical movements with bones such as skirts, hair, pendants, etc.
 - Supports the basic physical bone movement and supports both the effects of the gravity-based spring particle physics system and the springbone-based springbone physics.
 - Support two different modes of point physics/constraint physics.
 - Support single thread/multi thread/parallel switching.
 - Support sphere/capsule/cube(OBB) collider collision.
-- Support PC/IOS/Android/WebGL and other unity platforms.
+- Support PC/Android/WebGL and other unity platforms.
 - Lightweight, fast, almost no GC is generated during the running process.
-- Additional one-click generation of humanoid Avatar's collision body function .
+- Visualize UI and Powerful generate function
 
 ## Quick Start
 `In preparing`
