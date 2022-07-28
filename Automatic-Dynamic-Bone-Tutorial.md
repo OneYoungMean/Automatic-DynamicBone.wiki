@@ -1,6 +1,7 @@
 # Automatic Dynamic Bone Tutorial
 
 ### Abstract
+
 Automatic Dynamic Bone is a spring bone physics system plug-in based on the unity job system, which provides a lightweight cloth physics system that can be used to simulate physical movements with bones such as skirts, hair, pendants, etc.
 - Supports the basic physical bone movement and supports both the effects of the gravity-based spring particle physics system and the springbone-based springbone physics.
 - Support two different modes of point physics/constraint physics.
@@ -11,17 +12,23 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 - Visualize UI and Powerful generate function
 
 ## Quick Start
+
 `In preparing`
 # Automatic Dynamic Bone introduction
+
 ## ADB Chain Generate Tool 
+
 ![image](https://s1.ax1x.com/2022/07/27/vpZBTK.png)   
+
 - ADB Chain Generate Tool is a component that quickly generates physical bones that can be physically recognized by ADB.
 - This component recursively searches all possible nodes by breadth traversal and follows the provided physics.
 
 ### Parameter introduction
+
 * **Generate Mode** : Provides different generator modes, including dynamicBone mode, keyword mode, clear mode.  
  ***
-![image](https://user-images.githubusercontent.com/44113189/181206548-a5c60335-307b-4cb2-a061-5765cfba3694.png)
+![image](https://user-images.githubusercontent.com/44113189/181206548-a5c60335-307b-4cb2-a061-5765cfba3694.png)  
+
 **Select Mode** : Provides an importer that can be visualized in the scene.
 
 * **OpenMonitor/CloseMonitor**: Open a visualize bone monitor in scene.Each ball represents the position of the bone, and the color indicates its properties,select it can switch its state:  
@@ -54,7 +61,9 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 * **Clear all physics data**:Will clear all physical bone data of the current gameobject and its child objects
 
 ## ADB Chain Runtime Controller
+
 ![image](https://s1.ax1x.com/2022/07/27/vpVtqP.png)  
+
 - ADB Chain Runtime Controller is used to create an independent physical core under runtime, identify the components that generate physical data and process it, and provide a series of physical control parameters. 
 - Each ADB Chain Runtime Controller creates a local area of the physical core, which can be stopped or started at any time.
 - The ADB Chain Runtime Controller will search for all the physical bones of the current gameobjet and its children, and pass it into the physical kernel.
@@ -62,7 +71,8 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 - Due to issues such as jobs security checks.Please do not use DestoryImmediately for ADB Chain Runtime Controller.
 
 
-### Parameter introduction
+### Parameter introduction  
+  
 **Unity is in the Editor (green UI)**:
 * **all Transform**:All searched physical bones.
 * **all Collider Transform**:All the searched colliders under the current gameobject, due to some limitations of physics, you can only see all potential colliders in the unity runtime.
@@ -95,14 +105,16 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 * **Is Draw Gizmos**:Draw all gizmo of the current physics
 
 ***
-## ADB Collider Generate Tool
-![未命名绘图3 drawio (1)](https://user-images.githubusercontent.com/44113189/181411156-1245a7ff-ccf2-45ce-b4eb-63ecd372a3d6.png)
+## ADB Collider Generate Tool  
+
+![未命名绘图3 drawio (1)](https://user-images.githubusercontent.com/44113189/181411156-1245a7ff-ccf2-45ce-b4eb-63ecd372a3d6.png)  
+
 - The ADB Chain Runtime Controller is used to automatically identify the humanoid Avatar and create a collision body covering the entire body of the character.
 - This component will automatically read the generated physical bone data, and dynamically adjust the size of the generated collider according to whether it is in the collision body.
 - This component generates 15 colliders(open fingure is 45).
 - The generated collider may not be accurate and needs to be adjusted
 
-### Parameter introduction
+### Parameter introduction  
 * **Collider List**:A list of generated colliders, double-click to access their colliders.
 * **Refresh/Generator Collider**: Detects the ADBColliderReader script on the current gameobjet or its sub-objects, or generates the corresponding collider according to the avatar.
 * **Generate Human Collider** :Automatically generate full body colliders.
@@ -113,7 +125,8 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 * **Delete all collider** :Delete all colliders in the collider list.
 * **Include the collider whitch is not generated** :Deletes all the ADBColliderReader script and its referenced colliders on the gameobjet or its children.
 
-## ADB Collider Reader
+## ADB Collider Reader  
+
 - The ADB Collider Reader component can convert Unity colliders to ADB colliders . 
 - All ADB Collider Readers will update data in FixedUpdate.
 - The collider is always dynamically changed (calculated according to the Unity physics system ).Don't worry about performance issues, they're fine :) 
@@ -132,16 +145,20 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 
 ***
 
-## ADB Physics Setting  
-![image](https://s1.ax1x.com/2022/07/27/vpVaa8.png)    
+## ADB Physics Setting   
+
+![image](https://s1.ax1x.com/2022/07/27/vpVaa8.png)     
+
 - ADB Physics Setting is a scriptObject which used to set the physical effects of physical bones, including point physics/constraint physics and other physics settings.  
 - Changes made to ADB Physics Setting under Runtime will be saved.  
 
-### Parameter introduction
+### Parameter introduction  
+
 * **Copy**:Create a copy of the current physics setting.  
 * **Value/Cruve Switch**:Modify the generation basis to be a single value or a curve, and the abscissa of the curve is the level depth of the bone.
 
 #### PointSetting
+
 Point's Physics,include gravity,stiffness,etc.
 * **Gravity Scale**:Adjust the speed and acceleration of gravity on bones.  
 * **Displacement Stiffness ScaleValue**:Apply a force that make bone return to its relativePosition on root bone Coordinate.  
@@ -157,7 +174,8 @@ Point's Physics,include gravity,stiffness,etc.
 * **Point Radius**:bone's radius.There is no collision between bone and bone.
 
 
-#### Stick Setting
+#### Stick Setting  
+
 Create a constraint between the two bones, the stick will generate a force to prevent it from being too long or too short.
 * **is Open StructualVertical Stick**:A stick  will be generated between two bone that are distributed up and down and adjacent to each other.
 * **is Open StructualHorizonal Stick**:A stick will be generated between two bone that are distributed left and right and adjacent to each other.
@@ -167,12 +185,13 @@ Create a constraint between the two bones, the stick will generate a force to pr
 * **is Open Circumference Stick**:A stick  will be generated between root bone and target bone.
 
 
-**Enable Stick Collider**:Allows the stick to have a physical volume that is the average of the head bone at tail bone's radius.
-**Enable loop**:Whether the bones are connected end to end, if so, a stick is created between it.
-**Stick Range**:Keep stick length range.
-**Shrink Scale/Stretch Scale**:Stick Shrink/Stretch Scale. 
+**Enable Stick Collider**:Allows the stick to have a physical volume that is the average of the head bone at tail bone's radius.  
+**Enable loop**:Whether the bones are connected end to end, if so, a stick is created between it.  
+**Stick Range**:Keep stick length range.  
+**Shrink Scale/Stretch Scale**:Stick Shrink/Stretch Scale.   
 
-#### Other Setting
+#### Other Setting  
+
 * **Generate Virtual Transform**:Create a non-existent bone at the very end to drive the rotation of the upper-level bone, suitable for bones that have no child nodes or ends but need to be rotated.
 * **Allow Vritual Transform Use Other Stick**:Allows Virtual Bone to link with other bones through members. By false, it is linked to the parent bone with vertically adjacent members.
 * **Virtual Stick Length**:Vritual Stick localPosition's length.
@@ -183,5 +202,6 @@ Create a constraint between the two bones, the stick will generate a force to pr
 * **Is Freeze Fixed Transform's Rotation**:the root bone will uncompute rotation.
 * **Collider Mask**:Provide a Mask for collision, similar to unity physics mask.
 
-# Current known issues
+# Current known issues  
+
 - Does not support non-uniform magnifications scaling of physical bones/colliders.
