@@ -33,9 +33,9 @@ Automatic Dynamic Bone是一款基于unity job系统的弹簧-质点物理系统
   - 🟡 黄球不能被选中，因为它被其他生成器或脚本所占用。
   - ⚫ 灰色球表示无法选择骨骼，因为是 HumanBone。
 
-* **Generate Physics Data**：生成物理骨骼所需要的组件信息。
-* **Clear Generate Data**：清除生成的物理骨骼数据。
-* **All Transform**：生成器拥有的所有生成的物理骨骼的列表。
+* **Generate Physics Data**：生成物理骨骼所需要的组件信息。     
+* **Clear Generate Data**：清除生成的物理骨骼数据。  
+* **All Transform**：生成器拥有的所有生成的物理骨骼的列表。  
 
 **DynamicBone 模式**：提供类似于 dynamicBone 的导入器。
 * **Physics Setting**：生成物理骨骼的物理特征参数，双击查看当前physiccs设置文件。
@@ -62,7 +62,6 @@ Automatic Dynamic Bone是一款基于unity job系统的弹簧-质点物理系统
 - ADB Chain Runtime Controller 用于在运行时创建一个独立的物理内核，识别物理骨骼并对其进行物理运算处理,并提供一系列物理内核控制参数。
 - ADB Chain Runtime Controller将搜索当前游戏对象及其子对象的所有物理骨骼，并将其传递给物理内核。
 - ADB Chain Runtime Controller将在每一帧检测一小块范围内的碰撞体并将它们传递到物理内核.
--
 - 由于作业安全检查等问题。请不要将 DestoryImmediately 用于 ADB Chain Runtime Controller。
 
 ### 参数介绍
@@ -121,10 +120,10 @@ Automatic Dynamic Bone是一款基于unity job系统的弹簧-质点物理系统
 
 - ADB Collider Reader 组件可以将 Unity Collider 转换为 ADB的Collider。
 - 一个游戏对象只有一个碰撞体和一个 ADB Collider Reader。
-
-* **对撞机目标**：目标对撞机。
-* **是 Collider ReadOnly** ：这意味着您保证不会更改此 Collider 的长度/半径/Collider 属性并获得更高的性能。
-* **是 Collider Fixed** ：他的意思是保证你不会改变这个 Collider 的 Transform 并获得更高的性能。
+### 参数介绍
+* **Target Collider**：目标碰撞体。
+* **is Collider ReadOnly** ：这意味着您保证不会更改此 Collider 的长度/半径/Collider 属性并获得更高的性能。
+* **is Collider Fixed** ：他的意思是保证你不会改变这个 Collider 的 Transform 并获得更高的性能。
 * **ColliderMode** ：为此碰撞体选择不同的物理效果。
   - OutSide-Strict：坚硬、向外排斥的碰撞体。
   - Inside-Strict：与OutSide-Strict相反，将所有物理骨骼限制在其中。
