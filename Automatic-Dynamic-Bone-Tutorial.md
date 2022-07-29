@@ -65,7 +65,7 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 ![image](https://s1.ax1x.com/2022/07/27/vpVtqP.png)  
 
 - ADB Chain Runtime Controller is used to create an independent physical core under runtime, identify the components that generate physical data and process it, and provide a series of physical control parameters. 
-- Each ADB Chain Runtime Controller creates a local area of the physical core, which can be stopped or started at any time.
+- Each ADB Chain Runtime Controller creates a small physical computing area, which can be stopped or started at any time.
 - The ADB Chain Runtime Controller will search for all the physical bones of the current gameobjet and its children, and pass it into the physical kernel.
 - ADB Chain Runtime Controller will detect all potential collision bodies every frame and pass them into the physics kernel.
 - Due to issues such as jobs security checks.Please do not use DestoryImmediately for ADB Chain Runtime Controller.
@@ -80,14 +80,14 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 * **Run Async**:Whether to use the multi-threaded system provided by unity job for asynchronous operation, this option will bring some unstable motion interference and greatly improve performance.
 * **Run Parallel**:Whether to use the multi-threaded system provided by unity job to run in parallel, this option will bring more unstable motion interference and greatly improve performance.
 * **Update mode**:Select the execution method of physical update, provide Update update, FixedUpdate update, LateUpdate update, where LateUpdate uses UnscaledTime to update.
-* **ColliderMode**:Select the physics system to collide,include pointMode,stickMode the point collision will treat the bones as spherical point , the stick collision will treat the bones between nodes as stick for collision, and the overall collision will calculate both at the same time.
+* **ColliderMode**:Select the physics system to collide,include pointMode,stickMode the point collision will treat the bones as spherical point , the stick collision will treat the bones between nodes as stick for collision, and the all collision will calculate both at the same time.
 * **Smooth Time**:A buffer used to smooth out deltatime per frame.
 * **Optimize Track(Experimental)**:Optimized trajectory, iS experimental opinion.
 * **Time Scale(Experimental)**:Adjust the unit duration of the physics simulation, iS experimental opinion.
 * **Wind Force**:Simulate a wind force to move the physical bones
 * **Is Draw Gizmos**:Draw all gizmo of the current physics
 
-**Unity is in the Blue(Blue UI)**:
+**Unity is in Runtime(Blue UI)**:
 * **all Transform**:All searched physical bones.
 * **all Collider Transform**:All the searched colliders under the current gameobject, due to some limitations of physics, you can only see all potential colliders in the unity runtime.
 * **Reset Trasnform Data**:Reset the position and rotation of the physics bones to their original relative positions
@@ -97,7 +97,7 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 * **Run Async**:Whether to use the multi-threaded system provided by unity job for asynchronous operation, this option will bring some unstable motion interference and greatly improve performance.
 * **Run Parallel**:Whether to use the multi-threaded system provided by unity job to run in parallel, this option will bring more unstable motion interference and greatly improve performance.
 * **Update mode**:Select the execution method of physical update, provide Update update, FixedUpdate update, LateUpdate update, where LateUpdate uses UnscaledTime to update.
-* **ColliderMode**:Select the physics system to collide, the node collision will treat the bones as spherical nodes, the rod collision will treat the bones between nodes as rods for collision, and the overall collision will calculate both at the same time, note that this option will be in the Causes subtle motion differences under multithreading.
+* **ColliderMode**:Select the physics system to collide,include pointMode,stickMode the point collision will treat the bones as spherical point , the stick collision will treat the bones between nodes as stick for collision, and the all collision will calculate both at the same time.
 * **Smooth Time**:A buffer used to smooth out deltatime per frame.
 * **Optimize Track(Experimental)**:Optimized trajectory, iS experimental opinion.
 * **Time Scale(Experimental)**:Adjust the unit duration of the physics simulation, iS experimental opinion.
@@ -109,7 +109,7 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 
 ![未命名绘图3 drawio (1)](https://user-images.githubusercontent.com/44113189/181411156-1245a7ff-ccf2-45ce-b4eb-63ecd372a3d6.png)  
 
-- The ADB Chain Runtime Controller is used to automatically identify the humanoid Avatar and create a collision body covering the entire body of the character.
+- The ADB Collider Runtime Controller is used to automatically identify the humanoid Avatar and create a collision body covering the entire body of the character.
 - This component will automatically read the generated physical bone data, and dynamically adjust the size of the generated collider according to whether it is in the collision body.
 - This component generates 15 colliders(open fingure is 45).
 - The generated collider may not be accurate and needs to be adjusted
@@ -117,7 +117,7 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 ### Parameter introduction  
 * **Collider List**:A list of generated colliders, double-click to access their colliders.
 * **Refresh/Generator Collider**: Detects the ADBColliderReader script on the current gameobjet or its sub-objects, or generates the corresponding collider according to the avatar.
-* **Generate Human Collider** :Automatically generate full body colliders.
+* **Generate Human Collider** :Automatically generate full body colliders.(need human avatar)
 * **Collider Scale** :The magnification to reference when generating colliders.
 * **Collider is Trigger** :Whether the generated collider is a trigger.
 * **Use Fixed Transform to fitting Collider size** :If checked, the size of all recognized physical bone colliders will be used. If not checked, all fixed physical bones (fixedpoints) will be used to estimate the size of colliders.
@@ -131,6 +131,8 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 - All ADB Collider Readers will update data in FixedUpdate.
 - The collider is always dynamically changed (calculated according to the Unity physics system ).Don't worry about performance issues, they're fine :) 
 - A gameobject Only have one collider and one ADB Collider Reader.
+
+### Parameter introduction 
 
 * **Collider Target** :Target collider .
 * **is Collider ReadOnly** : This means you are guaranteed not to change this Collider's length/radius/Collider properties and get higher performance.
@@ -155,13 +157,13 @@ Automatic Dynamic Bone is a spring bone physics system plug-in based on the unit
 ### Parameter introduction  
 
 * **Copy**:Create a copy of the current physics setting.  
-* **Value/Cruve Switch**:Modify the generation basis to be a single value or a curve, and the abscissa of the curve is the level depth of the bone.
+* **Value/Cruve Switch**:Modify the parameter basis to be a single value or a curve, and the abscissa of the curve is the level depth of the bone.
 
 #### PointSetting
 
 Point's Physics,include gravity,stiffness,etc.
 * **Gravity Scale**:Adjust the speed and acceleration of gravity on bones.  
-* **Displacement Stiffness ScaleValue**:Apply a force that make bone return to its relativePosition on root bone Coordinate.  
+* **Displacement Stiffness Scale**:Apply a force that make bone return to its relativePosition on root bone Coordinate.  
 * **Angle Limit Scale**:Limit the minimum angle between the bone and the parent bone.  
 * **Angle Stiffness Scale**:Apply a force that make bone return to its relativePosition on parent bone Coordinate.  
 * **Angle Stiffness velocity Scale**:The speed at which Angle Stiffness force produces.
